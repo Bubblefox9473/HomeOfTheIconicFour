@@ -120,7 +120,7 @@ const necro={
  note:"Cross-indexed as an original story under both Cantos and Intervallos. Not an official Project Moon story; production material has not yet been attached."
 };
 const noctis={
- id:"noctis-canto",number:"TBD",title:"Noctis' Canto",variant:"original",
+ id:"noctis-canto",number:"TBD",title:"The Fate Defying",variant:"original",
  classification:"CANTO / ORIGINAL CONTINUATION",
  category:"NETHER NOVA ORIGINAL CANTO",
  source:"NETHER NOVA ORIGINAL CONTINUITY",

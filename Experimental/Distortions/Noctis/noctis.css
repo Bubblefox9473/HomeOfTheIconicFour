@@ -455,3 +455,16 @@
         font-size: 24px
     }
 }
+/* Noctis case file: balanced thematic rows with reading-order stacking on mobile. */
+.case-body.case-organized{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.case-organized .case-panel{display:flex;flex-direction:column}
+.case-organized .case-content{flex:1;min-height:0}
+.case-organized .case-content>p:not(.field-label):not(.pending-text){font-size:13px;line-height:1.85;margin:0 0 12px;color:#e3dcf1}
+.case-organized .case-content>p:last-child{margin-bottom:0}
+.case-organized .assessment-class p{margin:8px 0 0;line-height:1.75}
+.case-organized .case-references{grid-column:1/-1}
+.case-organized .case-references .case-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.case-organized .case-references a{border-bottom:0;border-right:1px solid var(--case-line)}
+.case-organized .case-references a:last-child{border-right:0}
+.case-navigation a{flex:1 1 150px}
+@media(max-width:850px){.case-body.case-organized{grid-template-columns:1fr}.case-organized .case-references .case-content{grid-template-columns:1fr}.case-organized .case-references a{border-right:0;border-bottom:1px solid var(--case-line)}.case-organized .case-references a:last-child{border-bottom:0}}

@@ -5,9 +5,6 @@
 .entity-group-heading h3{margin:0;font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:.13em;color:#e5dfac}
 .entity-group-heading span{font-size:10px;letter-spacing:.08em;color:#b1ad8e}
 .distortion-group{scroll-margin-top:16px}
-.distortion-group .entity-group-heading{background:#1b1726;border-color:#71628e;border-left:4px solid #a798d4}
-.distortion-group .entity-group-heading h3{color:#d5c9f4}
-.distortion-group .entity-group-heading span{color:#b4a9cc}
 .distortion-record{background:linear-gradient(115deg,#1b1726,#0b0a10);border-color:#615476}
 .distortion-record:hover{background:#292039;border-color:#c3b4e8}
 .distortion-record .record-detail small{color:#b5a4d6}

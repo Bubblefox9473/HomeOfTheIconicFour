@@ -1,284 +1,694 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050606">
-  <meta name="description" content="NNC-04 — recovered L-Corp research systems and the NetherNova anomaly registry.">
-  <title>NNC-04 | Legacy Research Terminal</title>
-  <!-- Consume the homepage entry flag before rendering, preventing a flash of the page. -->
-  <script>
-    (() => {
-      const key = 'nnc04:legacy-login-entry';
-      let authorizedEntry = false;
-      try {
-        const timestamp = Number(sessionStorage.getItem(key));
-        sessionStorage.removeItem(key);
-        authorizedEntry = timestamp > 0 && (Date.now() - timestamp) >= 0 && (Date.now() - timestamp) < 15000;
-      } catch { /* Private browsing may deny session storage. */ }
-      if (authorizedEntry && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('legacy-boot-pending');
-      }
-    })();
-  </script>
-  <link rel="icon" type="image/svg+xml" href="../assets/lc-nn-branch-seal.svg">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="distortion-registry.css">
-  <link rel="stylesheet" href="login.css">
-  <link rel="stylesheet" href="special-notices.css">
-  <script src="script.js" defer></script>
-  <script src="login.js" defer></script>
-  <script src="special-notices.js" defer></script>
-</head>
-<body>
-<!-- Decorative, non-authenticating recovered L-Corp login cinematic. Runs only from Studio. -->
-<div id="legacy-login" role="dialog" aria-modal="true" aria-label="Lobotomy Corporation legacy administration access">
-  <div class="legacy-login-frame">
-    <div class="legacy-login-head">
-      <span>LOBCORP / LEGACY ADMINISTRATION</span>
-      <span>LC:NN — SYSTEM 04</span>
-    </div>
-    <div class="legacy-login-emblem" aria-label="Original Lobotomy Corporation logo">
-      <img id="legacy-original-logo" src="https://fontmeme.com/images/lobcorp-logo-font.png" alt="Lobotomy Corporation, Face the Fear, Build the Future" width="500" height="500" decoding="async">
-      <div class="legacy-login-logo-fallback" id="legacy-login-logo-fallback" hidden aria-hidden="true">LOBOTOMY<span>CORPORATION</span><small>FACE THE FEAR, BUILD THE FUTURE</small></div>
-    </div>
-    <div class="legacy-login-credential">
-      <div class="legacy-login-credential-header">
-        <span>ADMINISTRATOR AUTHORIZATION</span>
-        <span>LEGACY / v.04</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#050606" />
+    <meta
+      name="description"
+      content="NNC-04 — recovered L-Corp research systems and the NetherNova anomaly registry."
+    />
+    <title>NNC-04 | Legacy Research Terminal</title>
+    <!-- Consume the homepage entry flag before rendering, preventing a flash of the page. -->
+    <script>
+      (() => {
+        const key = "nnc04:legacy-login-entry";
+        let authorizedEntry = false;
+        try {
+          const timestamp = Number(sessionStorage.getItem(key));
+          sessionStorage.removeItem(key);
+          authorizedEntry =
+            timestamp > 0 &&
+            Date.now() - timestamp >= 0 &&
+            Date.now() - timestamp < 15000;
+        } catch {
+          /* Private browsing may deny session storage. */
+        }
+        if (
+          authorizedEntry &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("legacy-boot-pending");
+        }
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/lc-nn-branch-seal.svg"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="distortion-registry.css" />
+    <link rel="stylesheet" href="login.css" />
+    <link rel="stylesheet" href="special-notices.css" />
+    <script src="script.js" defer></script>
+    <script src="login.js" defer></script>
+    <script src="special-notices.js" defer></script>
+  </head>
+  <body>
+    <!-- Decorative, non-authenticating recovered L-Corp login cinematic. Runs only from Studio. -->
+    <div
+      id="legacy-login"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Lobotomy Corporation legacy administration access"
+    >
+      <div class="legacy-login-frame">
+        <div class="legacy-login-head">
+          <span>LOBCORP / LEGACY ADMINISTRATION</span>
+          <span>LC:NN — SYSTEM 04</span>
+        </div>
+        <div
+          class="legacy-login-emblem"
+          aria-label="Original Lobotomy Corporation logo"
+        >
+          <img
+            id="legacy-original-logo"
+            src="https://fontmeme.com/images/lobcorp-logo-font.png"
+            alt="Lobotomy Corporation, Face the Fear, Build the Future"
+            width="500"
+            height="500"
+            decoding="async"
+          />
+          <div
+            class="legacy-login-logo-fallback"
+            id="legacy-login-logo-fallback"
+            hidden
+            aria-hidden="true"
+          >
+            LOBOTOMY<span>CORPORATION</span
+            ><small>FACE THE FEAR, BUILD THE FUTURE</small>
+          </div>
+        </div>
+        <div class="legacy-login-credential">
+          <div class="legacy-login-credential-header">
+            <span>ADMINISTRATOR AUTHORIZATION</span>
+            <span>LEGACY / v.04</span>
+          </div>
+          <div class="legacy-login-credential-body">
+            <div
+              class="legacy-login-sequence"
+              id="legacy-login-message"
+              role="status"
+              aria-live="polite"
+            >
+              LOADING ARCHIVED CREDENTIALS...
+            </div>
+            <div class="legacy-login-progress" aria-hidden="true">
+              <div class="legacy-login-progress-fill"></div>
+            </div>
+            <div class="legacy-login-meta">
+              <span>USER: NNC–04 / MANAGER</span
+              ><span>STORAGE: L-CORP REMNANT</span>
+            </div>
+          </div>
+        </div>
+        <div class="legacy-login-bottom">
+          <small
+            >THIS IS A RECONSTRUCTED ARCHIVAL INTERFACE<br />NO REAL
+            AUTHENTICATION REQUIRED</small
+          >
+          <button
+            class="legacy-login-skip"
+            type="button"
+            id="legacy-login-skip"
+          >
+            SKIP INTRO ↗
+          </button>
+        </div>
       </div>
-      <div class="legacy-login-credential-body">
-        <div class="legacy-login-sequence" id="legacy-login-message" role="status" aria-live="polite">LOADING ARCHIVED CREDENTIALS...</div>
-        <div class="legacy-login-progress" aria-hidden="true"><div class="legacy-login-progress-fill"></div></div>
-        <div class="legacy-login-meta"><span>USER: NNC–04 / MANAGER</span><span>STORAGE: L-CORP REMNANT</span></div>
-      </div>
     </div>
-    <div class="legacy-login-bottom">
-      <small>THIS IS A RECONSTRUCTED ARCHIVAL INTERFACE<br>NO REAL AUTHENTICATION REQUIRED</small>
-      <button class="legacy-login-skip" type="button" id="legacy-login-skip">SKIP INTRO ↗</button>
-    </div>
-  </div>
-</div>
-<div class="legacy-wrap" id="top">
-  <header class="legacy-head">
-    <a class="brand" href="../index.html" aria-label="NetherNova Corporation — Studio">
-      <img src="../assets/lc-nn-branch-seal.svg" width="54" height="54" alt="">
-      <span class="brand-title">NETHER NOVA<span class="brand-sub">LC:NN / L-CORP LEGACY SYSTEM</span></span>
-    </a>
-    <div class="legacy-head-right">
-      <span class="legacy-version">RECLAIMED TERMINAL / NNC–04<br>INTERFACE RESTORATION 01</span>
-      <a class="exit-link" href="../index.html">LEAVE ↗</a>
-    </div>
-  </header>
-  <div class="terminal-layout">
-    <aside class="sidebar" aria-label="Research terminal navigation">
-      <div class="side-head"><i class="side-dot" aria-hidden="true"></i> LEGACY CONSOLE</div>
-      <div class="side-info">AUTHORIZED USER: NNC–04<br>OPERATING MODE: ARCHIVAL<br>OLD L-CORP DATA / RECOVERED</div>
-      <div class="side-label">SELECT A SYSTEM</div>
-      <nav class="side-menu">
-        <a class="active" href="#overview">OVERVIEW</a>
-        <a href="#registry">ANOMALIES</a>
-        <a href="#distortion-registry">DISTORTIONS</a>
-        <a href="#risk-guide">DANGER LEVELS</a>
-        <a href="#archives">RESEARCH ARCHIVES</a><a href="#special-notices">SPECIAL NOTICES</a><a href="Distortions/">DISTORTION RESEARCH</a>
-        <a href="../Archive/">PERSONNEL ARCHIVE</a>
-        <a href="../index.html">STUDIO DIRECTORY</a>
-      </nav>
-      <div class="side-divider"></div>
-      <div class="side-reading"><strong><i class="signal"></i> SYSTEM RESTORED</strong>Recovered infrastructure adapted for the LC:NN branch.<br><br>CAUTION: risk labels apply to manifestations, not ordinary personnel.</div>
-    </aside>
-    <main class="terminal-main">
-      <div class="title-rail"><span>LC:NN / RESEARCH FACILITY DATABASE</span><span class="recovered">INFORMATION ACCESS AVAILABLE</span></div>
-      <section class="section" id="overview" aria-labelledby="overview-title">
-        <div class="hazard-strip" aria-hidden="true"></div>
-        <div class="panel-heading"><h2 id="overview-title">EXPERIMENTAL DEPARTMENT / NNC–04</h2><small>FACILITY SYSTEM / RESTORED</small></div>
-        <div class="intro-panel panel">
-          <div class="intro-copy">
-            <div class="eyebrow">OLD L-CORP ARCHITECTURE / NEW LC:NN OPERATIONS</div>
-            <h1>FEAR IS<br><span>ON RECORD.</span></h1>
-            <p>Recovered L-Corp research infrastructure has been repurposed by NetherNova. Entities, impossible outcomes, and unstable manifestations are now registered through the familiar danger-class system.</p>
-            <p>The old terminal survived. Its records are being written anew.</p>
-            <a class="terminal-action" href="#registry">ACCESS ANOMALY LIST ▶</a>
+    <div class="legacy-wrap" id="top">
+      <header class="legacy-head">
+        <a
+          class="brand"
+          href="../index.html"
+          aria-label="NetherNova Corporation — Studio"
+        >
+          <img
+            src="../assets/lc-nn-branch-seal.svg"
+            width="54"
+            height="54"
+            alt=""
+          />
+          <span class="brand-title"
+            >NETHER NOVA<span class="brand-sub"
+              >LC:NN / L-CORP LEGACY SYSTEM</span
+            ></span
+          >
+        </a>
+        <div class="legacy-head-right">
+          <span class="legacy-version"
+            >RECLAIMED TERMINAL / NNC–04<br />INTERFACE RESTORATION 01</span
+          >
+          <a class="exit-link" href="../index.html">LEAVE ↗</a>
+        </div>
+      </header>
+      <div class="terminal-layout">
+        <aside class="sidebar" aria-label="Research terminal navigation">
+          <div class="side-head">
+            <i class="side-dot" aria-hidden="true"></i> LEGACY CONSOLE
           </div>
-          <div class="intro-visual" aria-hidden="true">
-            <div class="hex-logo"><span>04</span></div>
-            <div class="legacy-watermark">FIG 04—00 / RESEARCH SYSTEM RECONSTRUCTION</div>
+          <div class="side-info">
+            AUTHORIZED USER: NNC–04<br />OPERATING MODE: ARCHIVAL<br />OLD
+            L-CORP DATA / RECOVERED
           </div>
-        </div>
-        <div class="utility-row" aria-label="Registry summary">
-          <div class="utility-cell"><span>DOCUMENTED ENTITIES</span><strong>03 / ACTIVE RECORDS</strong></div>
-          <div class="utility-cell"><span>RESEARCH CATEGORY</span><strong>ANOMALIES / DISTORTIONS</strong></div>
-          <div class="utility-cell"><span>HIGHEST FILED RISK</span><strong class="danger">ALEPH / HIGH</strong></div>
-        </div>
-      </section>
-
-      <section class="section" id="registry" aria-labelledby="registry-title">
-        <div class="hazard-strip" aria-hidden="true"></div>
-        <div class="panel-heading"><h2 id="registry-title">ANOMALY MANAGEMENT / ENTITY LIST</h2><small>REGISTERED / 003</small></div>
-        <p class="section-intro">Select a record to open its dedicated research dossier. Anomalies and Distortions are filed separately. Each Anomaly is catalogued separately, even when its origin is connected to another identity. Malkuth Resonance is Dante’s Durante ability for summoning Sinner Identities when their Sinners are absent, not the cause of an Anomaly’s existence.</p>
-        <div class="registry-filter" role="search" aria-label="Find entity records">
-          <div class="search-group"><label for="anomaly-search">SEARCH REGISTER</label><input id="anomaly-search" type="search" placeholder="FILE CODE / NAME / RESEARCH TERM" autocomplete="off"></div>
-          <div class="filter-buttons" role="group" aria-label="Risk classification">
-            <button type="button" data-filter="all" aria-pressed="true">ALL</button>
-            <button type="button" data-filter="zayin" aria-pressed="false">ZAYIN</button>
-            <button type="button" data-filter="teth" aria-pressed="false">TETH</button>
-            <button type="button" data-filter="he" aria-pressed="false">HE</button>
-            <button type="button" data-filter="waw" aria-pressed="false">WAW</button>
-            <button type="button" data-filter="aleph" aria-pressed="false">ALEPH</button>
+          <div class="side-label">SELECT A SYSTEM</div>
+          <nav class="side-menu">
+            <a class="active" href="#overview">OVERVIEW</a>
+            <a href="#registry">ANOMALIES</a>
+            <a href="#distortion-registry">DISTORTIONS</a>
+            <a href="#risk-guide">DANGER LEVELS</a>
+            <a href="#archives">RESEARCH ARCHIVES</a
+            ><a href="#special-notices">SPECIAL NOTICES</a
+            ><a href="Distortions/">DISTORTION RESEARCH</a>
+            <a href="../Archive/">PERSONNEL ARCHIVE</a>
+            <a href="../index.html">STUDIO DIRECTORY</a>
+          </nav>
+          <div class="side-divider"></div>
+          <div class="side-reading">
+            <strong><i class="signal"></i> SYSTEM RESTORED</strong>Recovered
+            infrastructure adapted for the LC:NN branch.<br /><br />CAUTION:
+            risk labels apply to manifestations, not ordinary personnel.
           </div>
-          <output class="results-count" id="result-count" aria-live="polite">03 / 03 FILES</output>
-        </div>
-        <div class="registry-list" id="anomaly-list">
-          <section class="entity-group" aria-labelledby="anomaly-group-title">
-          <div class="entity-group-heading"><h3 id="anomaly-group-title">ANOMALIES</h3><span>002 / RECORDS</span></div>
-          <a class="entity-record" href="Anomalies/Drako/" data-tier="waw" data-search="drako an-001 distortion past mephista resonance malkuth waw high">
-            <div class="record-id">AN—001<br>RECORD 01</div>
-            <div class="record-thumb">
-              <span class="thumb-fallback" aria-hidden="true">01</span>
-              <img src="assets/drako.png" alt="Drako, red-skinned and long white-haired" onerror="this.hidden=true" loading="lazy">
-            </div>
-            <div class="record-detail"><small>PAST DISTORTION / IDENTITY-LIKE ANOMALY</small><h3>DRAKO</h3><p>Mephista’s former distortion, documented as a separate Anomaly.</p></div>
-            <div class="record-grade"><div class="risk-stamp risk-waw">WAW<small>HIGH</small></div><span class="record-go">INSPECT FILE ↗</span></div>
-          </a>
-          <a class="entity-record" href="Anomalies/Aporia/" data-tier="aleph" data-search="aporia an-002 improbable outcome holy ichor mephista resonance malkuth aleph mid">
-            <div class="record-id">AN—002<br>RECORD 02</div>
-            <div class="record-thumb">
-              <span class="thumb-fallback" aria-hidden="true">02</span>
-              <img src="assets/aporia.png" alt="Aporia, dark-haired and wearing a red coat and cap" onerror="this.hidden=true" loading="lazy">
-            </div>
-            <div class="record-detail"><small>HOLY ICHOR / DIVERGENT OUTCOME</small><h3>APORIA</h3><p>An improbable outcome made possible by Holy Ichor.</p></div>
-            <div class="record-grade"><div class="risk-stamp risk-aleph">ALEPH<small>MID</small></div><span class="record-go">INSPECT FILE ↗</span></div>
-          </a>
-          <p class="group-no-results">NO MATCHING ANOMALY RECORDS</p>
-          </section>
-          <section class="entity-group distortion-group" id="distortion-registry" aria-labelledby="distortion-group-title">
-            <div class="entity-group-heading"><h3 id="distortion-group-title">DISTORTIONS</h3><span>001 / RECORD</span></div>
-            <a class="entity-record distortion-record" href="Distortions/Noctis/" data-tier="aleph" data-search="noctis the will shattered distortion aleph high">
-              <div class="record-id">DISTORTION<br>RECORD 01</div>
-              <div class="record-thumb distortion-thumb"><img src="Distortions/Noctis/images/Distorted_Noctis.webp" alt="Noctis, the Will Shattered" loading="lazy"></div>
-              <div class="record-detail"><small>DISTORTION / CASE DOSSIER</small><h3>NOCTIS</h3><p>The Will Shattered</p></div>
-              <div class="record-grade"><div class="risk-stamp risk-aleph">ALEPH<small>HIGH</small></div><span class="record-go">INSPECT FILE ↗</span></div>
-            </a>
-            <p class="group-no-results">NO MATCHING DISTORTION RECORDS</p>
-          </section>
-        </div>
-        <p class="empty-result" id="empty-state" hidden>NO MATCHING FILES / CHANGE SEARCH OR CLASSIFICATION</p>
-        <p class="micro" style="margin:13px 0 0">END OF AVAILABLE RECORDS / FURTHER SUBJECTS NOT YET REGISTERED</p>
-      </section>
-
-      <section class="section" id="risk-guide" aria-labelledby="risk-title">
-        <div class="hazard-strip" aria-hidden="true"></div>
-        <div class="panel-heading"><h2 id="risk-title">DANGER LEVEL / CLASSIFICATION MANUAL</h2><small>ORIGINAL FIVE-TIER SCALE</small></div>
-        <p class="section-intro">The recovered classification scheme runs from ZAYIN through ALEPH. NNC–04 adds a separate Low / Mid / High assessment within each class; this subdivision is a NetherNova convention rather than an original L-Corp tier.</p>
-        <div class="risk-grid" aria-label="Five danger classes in increasing order">
-          <div class="risk-class zayin"><span class="n">CLASS 01</span><strong>ZAYIN</strong><p>MINIMAL THREAT</p></div>
-          <div class="risk-class teth"><span class="n">CLASS 02</span><strong>TETH</strong><p>LOW THREAT</p></div>
-          <div class="risk-class he"><span class="n">CLASS 03</span><strong>HE</strong><p>MODERATE THREAT</p></div>
-          <div class="risk-class waw"><span class="n">CLASS 04</span><strong>WAW</strong><p>HIGH THREAT</p><span class="current">DRAKO / HIGH</span></div>
-          <div class="risk-class aleph"><span class="n">CLASS 05</span><strong>ALEPH</strong><p>EXTREME THREAT</p><span class="current">APORIA / MID</span><span class="current">NOCTIS / HIGH</span></div>
-        </div>
-        <p class="scale-note">ASSESSMENT ORDER: ZAYIN → TETH → HE → WAW → ALEPH. WITHIN-CLASS SCALE: LOW → MID → HIGH.</p>
-      </section>
-
-      <section class="section" id="archives" aria-labelledby="archives-title">
-        <div class="hazard-strip" aria-hidden="true"></div>
-        <div class="panel-heading"><h2 id="archives-title">RESEARCH ARCHIVES</h2><small>LC:NN / RESEARCH DIRECTORY</small></div>
-        <section class="notices-station" id="special-notices" aria-labelledby="notices-title">
-          <div class="notices-heading">
-            <div>
-              <span class="notices-kicker">ARCHIVAL STORAGE / PERSONNEL &amp; ASSOCIATES</span>
-              <h3 id="notices-title">SPECIAL <em>NOTICES</em><span class="notices-heading-dot">.</span></h3>
-              <p>Internal folders for individuals and associates of interest. Select a folder to inspect its filing status. Select it again to put it back.</p>
-            </div>
-            <div class="notices-heading-index" aria-label="Four folders filed">
-              <strong>04</strong><span>FOLDERS<br>ON FILE</span>
-            </div>
+        </aside>
+        <main class="terminal-main">
+          <div class="title-rail">
+            <span>LC:NN / RESEARCH FACILITY DATABASE</span
+            ><span class="recovered">INFORMATION ACCESS AVAILABLE</span>
           </div>
-
-          <div class="notices-cabinet" id="notices-cabinet" data-drawer="open">
-            <div class="notices-cabinet-top" aria-hidden="true">
-              <span>LC:NN / ARCHIVE CABINET No. 04</span>
-              <span>AUTHORIZED RECORD STORAGE</span>
+          <section
+            class="section"
+            id="overview"
+            aria-labelledby="overview-title"
+          >
+            <div class="hazard-strip" aria-hidden="true"></div>
+            <div class="panel-heading">
+              <h2 id="overview-title">EXPERIMENTAL DEPARTMENT / NNC–04</h2>
+              <small>FACILITY SYSTEM / RESTORED</small>
             </div>
-            <div class="notices-drawer">
-              <div class="notices-drawer-interior" id="notices-drawer-interior">
-                <div class="notices-hanging-rail" aria-hidden="true"></div>
-                <div class="notices-folders" role="group" aria-label="Special Notices folders">
-                  <button class="notices-folder" type="button" data-notice="nyx" aria-pressed="false" aria-controls="notices-inspector">
-                    <span class="notices-folder-tab">NYX</span>
-                    <span class="notices-folder-paper">
-                      <span class="notices-folder-code">UMB-#14</span>
-                      <strong>NYX</strong>
-                      <span class="notices-folder-description">ARCHIVE BOOKLET</span>
-                      <span class="notices-folder-number">01</span>
-                    </span>
-                  </button>
-                  <button class="notices-folder" type="button" data-notice="ifrit" aria-pressed="false" aria-controls="notices-inspector">
-                    <span class="notices-folder-tab">IFRIT</span>
-                    <span class="notices-folder-paper">
-                      <span class="notices-folder-code">SPECIAL NOTICE</span>
-                      <strong>IFRIT</strong>
-                      <span class="notices-folder-description">ENTRY PENDING</span>
-                      <span class="notices-folder-number">02</span>
-                    </span>
-                  </button>
-                  <button class="notices-folder" type="button" data-notice="bahamut" aria-pressed="false" aria-controls="notices-inspector">
-                    <span class="notices-folder-tab">BAHAMUT</span>
-                    <span class="notices-folder-paper">
-                      <span class="notices-folder-code">SPECIAL NOTICE</span>
-                      <strong>BAHAMUT</strong>
-                      <span class="notices-folder-description">ENTRY PENDING</span>
-                      <span class="notices-folder-number">03</span>
-                    </span>
-                  </button>
-                  <button class="notices-folder notices-folder-pair" type="button" data-notice="twins" aria-pressed="false" aria-controls="notices-inspector">
-                    <span class="notices-folder-tab">SAELITH &amp; VERMEIL</span>
-                    <span class="notices-folder-paper">
-                      <span class="notices-folder-code">JOINT FILE / TWINS</span>
-                      <strong>SAELITH <small>&amp;</small><br>VERMEIL</strong>
-                      <span class="notices-folder-description">ENTRY PENDING</span>
-                      <span class="notices-folder-number">04</span>
-                    </span>
-                  </button>
+            <div class="intro-panel panel">
+              <div class="intro-copy">
+                <div class="eyebrow">
+                  OLD L-CORP ARCHITECTURE / NEW LC:NN OPERATIONS
+                </div>
+                <h1>FEAR IS<br /><span>ON RECORD.</span></h1>
+                <p>
+                  Recovered L-Corp research infrastructure has been repurposed
+                  by NetherNova. Entities, impossible outcomes, and unstable
+                  manifestations are now registered through the familiar
+                  danger-class system.
+                </p>
+                <p>
+                  The old terminal survived. Its records are being written anew.
+                </p>
+                <a class="terminal-action" href="#registry"
+                  >ACCESS ANOMALY LIST ▶</a
+                >
+              </div>
+              <div class="intro-visual" aria-hidden="true">
+                <div class="hex-logo"><span>04</span></div>
+                <div class="legacy-watermark">
+                  FIG 04—00 / RESEARCH SYSTEM RECONSTRUCTION
                 </div>
               </div>
-              <div class="notices-drawer-front">
-                <div class="notices-plate"><small>DRAWER / 04–S</small><strong>SPECIAL NOTICES</strong></div>
-                <button type="button" class="notices-drawer-handle" id="notices-drawer-toggle" aria-controls="notices-drawer-interior" aria-expanded="true">
-                  <span class="notices-handle-bar" aria-hidden="true"></span>
-                  <span id="notices-handle-label">CLOSE DRAWER</span>
-                </button>
-                <div class="notices-drawer-lock" aria-hidden="true"></div>
+            </div>
+            <div class="utility-row" aria-label="Registry summary">
+              <div class="utility-cell">
+                <span>DOCUMENTED ENTITIES</span
+                ><strong>03 / ACTIVE RECORDS</strong>
+              </div>
+              <div class="utility-cell">
+                <span>RESEARCH CATEGORY</span
+                ><strong>ANOMALIES / DISTORTIONS</strong>
+              </div>
+              <div class="utility-cell">
+                <span>HIGHEST FILED RISK</span
+                ><strong class="danger">ALEPH / HIGH</strong>
               </div>
             </div>
-            <div class="notices-cabinet-foot" aria-hidden="true"><span>FILE INDEX / 04</span><span>LC:NN / PROPERTY OF EXPERIMENTAL DIVISION</span></div>
-          </div>
+          </section>
 
-          <div class="notices-inspector" id="notices-inspector" data-selection="none" aria-live="polite" aria-atomic="true">
-            <div class="notices-inspector-id"><span>SELECTED RECORD</span><strong id="notices-inspector-number">— / 04</strong></div>
-            <div class="notices-inspector-main">
-              <span class="notices-inspector-kicker" id="notices-inspector-category">FILE INDEX / STANDBY</span>
-              <h4 id="notices-inspector-name">NO FILE SELECTED</h4>
-              <p id="notices-inspector-description">Select a folder above to inspect its filing status.</p>
+          <section
+            class="section"
+            id="registry"
+            aria-labelledby="registry-title"
+          >
+            <div class="hazard-strip" aria-hidden="true"></div>
+            <div class="panel-heading">
+              <h2 id="registry-title">ANOMALY MANAGEMENT / ENTITY LIST</h2>
+              <small>REGISTERED / 003</small>
             </div>
-            <div class="notices-inspector-action">
-              <span id="notices-inspector-status" class="notice-file-status" data-status="idle">AWAITING SELECTION</span>
-              <button type="button" id="notices-clear-selection" class="notices-put-back" hidden>↶ PUT FILE BACK</button>
-              <a id="notices-inspector-link" hidden>OPEN FOLDER FILE ↗</a>
+            <p class="section-intro">
+              Select a record to open its dedicated research dossier. Anomalies
+              and Distortions are filed separately. Each Anomaly is catalogued
+              separately, even when its origin is connected to another identity.
+              Malkuth Resonance is Dante’s Durante ability for summoning Sinner
+              Identities when their Sinners are absent, not the cause of an
+              Anomaly’s existence.
+            </p>
+            <div
+              class="registry-filter"
+              role="search"
+              aria-label="Find entity records"
+            >
+              <div class="search-group">
+                <label for="anomaly-search">SEARCH REGISTER</label
+                ><input
+                  id="anomaly-search"
+                  type="search"
+                  placeholder="FILE CODE / NAME / RESEARCH TERM"
+                  autocomplete="off"
+                />
+              </div>
+              <div
+                class="filter-buttons"
+                role="group"
+                aria-label="Risk classification"
+              >
+                <button type="button" data-filter="all" aria-pressed="true">
+                  ALL
+                </button>
+                <button type="button" data-filter="zayin" aria-pressed="false">
+                  ZAYIN
+                </button>
+                <button type="button" data-filter="teth" aria-pressed="false">
+                  TETH
+                </button>
+                <button type="button" data-filter="he" aria-pressed="false">
+                  HE
+                </button>
+                <button type="button" data-filter="waw" aria-pressed="false">
+                  WAW
+                </button>
+                <button type="button" data-filter="aleph" aria-pressed="false">
+                  ALEPH
+                </button>
+              </div>
+              <output class="results-count" id="result-count" aria-live="polite"
+                >03 / 03 FILES</output
+              >
             </div>
-          </div>
-          <p class="notices-footnote">DOCUMENTATION STATUS / ONLY NYX CURRENTLY HAS A BOOKLET. OTHER FOLDERS ARE RESERVED FOR FUTURE RECORDS.</p>
-        </section>
+            <div class="registry-list" id="anomaly-list">
+              <section
+                class="entity-group"
+                aria-labelledby="anomaly-group-title"
+              >
+                <div class="entity-group-heading">
+                  <h3 id="anomaly-group-title">ANOMALIES</h3>
+                  <span>002 / RECORDS</span>
+                </div>
+                <a
+                  class="entity-record"
+                  href="Anomalies/Drako/"
+                  data-tier="waw"
+                  data-search="drako an-001 distortion past mephista resonance malkuth waw high"
+                >
+                  <div class="record-id">AN—001<br />RECORD 01</div>
+                  <div class="record-thumb">
+                    <span class="thumb-fallback" aria-hidden="true">01</span>
+                    <img
+                      src="assets/drako.png"
+                      alt="Drako, red-skinned and long white-haired"
+                      onerror="this.hidden = true"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="record-detail">
+                    <small>PAST DISTORTION / IDENTITY-LIKE ANOMALY</small>
+                    <h3>DRAKO</h3>
+                    <p>
+                      Mephista’s former distortion, documented as a separate
+                      Anomaly.
+                    </p>
+                  </div>
+                  <div class="record-grade">
+                    <div class="risk-stamp risk-waw">
+                      WAW<small>HIGH</small>
+                    </div>
+                    <span class="record-go">INSPECT FILE ↗</span>
+                  </div>
+                </a>
+                <a
+                  class="entity-record"
+                  href="Anomalies/Aporia/"
+                  data-tier="aleph"
+                  data-search="aporia an-002 improbable outcome holy ichor mephista resonance malkuth aleph mid"
+                >
+                  <div class="record-id">AN—002<br />RECORD 02</div>
+                  <div class="record-thumb">
+                    <span class="thumb-fallback" aria-hidden="true">02</span>
+                    <img
+                      src="assets/aporia.png"
+                      alt="Aporia, dark-haired and wearing a red coat and cap"
+                      onerror="this.hidden = true"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="record-detail">
+                    <small>HOLY ICHOR / DIVERGENT OUTCOME</small>
+                    <h3>APORIA</h3>
+                    <p>An improbable outcome made possible by Holy Ichor.</p>
+                  </div>
+                  <div class="record-grade">
+                    <div class="risk-stamp risk-aleph">
+                      ALEPH<small>MID</small>
+                    </div>
+                    <span class="record-go">INSPECT FILE ↗</span>
+                  </div>
+                </a>
+                <p class="group-no-results">NO MATCHING ANOMALY RECORDS</p>
+              </section>
+              <section
+                class="entity-group distortion-group"
+                id="distortion-registry"
+                aria-labelledby="distortion-group-title"
+              >
+                <div class="entity-group-heading">
+                  <h3 id="distortion-group-title">DISTORTIONS</h3>
+                  <span>001 / RECORD</span>
+                </div>
+                <a
+                  class="entity-record distortion-record"
+                  href="Distortions/Noctis/"
+                  data-tier="aleph"
+                  data-search="noctis the will shattered distortion aleph high"
+                >
+                  <div class="record-id">DISTORTION<br />RECORD 01</div>
+                  <div class="record-thumb distortion-thumb">
+                    <img
+                      src="Distortions/Noctis/images/Distorted_Noctis.webp"
+                      alt="Noctis, the Will Shattered"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="record-detail">
+                    <small>DISTORTION / CASE DOSSIER</small>
+                    <h3>NOCTIS</h3>
+                    <p>The Will Shattered</p>
+                  </div>
+                  <div class="record-grade">
+                    <div class="risk-stamp risk-aleph">
+                      ALEPH<small>HIGH</small>
+                    </div>
+                    <span class="record-go">INSPECT FILE ↗</span>
+                  </div>
+                </a>
+                <p class="group-no-results">NO MATCHING DISTORTION RECORDS</p>
+              </section>
+            </div>
+            <p class="empty-result" id="empty-state" hidden>
+              NO MATCHING FILES / CHANGE SEARCH OR CLASSIFICATION
+            </p>
+            <p class="micro" style="margin: 13px 0 0">
+              END OF AVAILABLE RECORDS / FURTHER SUBJECTS NOT YET REGISTERED
+            </p>
+          </section>
 
-        <div class="reserved">
-          <article><strong>UNEXPLAINED PHENOMENA</strong><span>FILE CATEGORY / RESERVED</span><p>Future registry for locations, incidents, and effects not classified as individual entities.</p></article>
-          <article><strong>EXPERIMENTAL PROJECTS</strong><span>FILE CATEGORY / RESERVED</span><p>Future registry for research programs and unapproved prototypes.</p></article>
-        </div>
-      </section>
-    </main>
-  </div>
-  <footer class="footer"><span>LC:NN / NETHER NOVA CORPORATION</span><span>L-CORP LEGACY INTERFACE / ARCHIVAL RECONSTRUCTION</span><a href="../index.html">LEAVE DEPARTMENT ↗</a></footer>
-</div>
-<script src="research-archives.js" defer></script>
-</body>
+          <section class="section" id="risk-guide" aria-labelledby="risk-title">
+            <div class="hazard-strip" aria-hidden="true"></div>
+            <div class="panel-heading">
+              <h2 id="risk-title">DANGER LEVEL / CLASSIFICATION MANUAL</h2>
+              <small>ORIGINAL FIVE-TIER SCALE</small>
+            </div>
+            <p class="section-intro">
+              The recovered classification scheme runs from ZAYIN through ALEPH.
+              NNC–04 adds a separate Low / Mid / High assessment within each
+              class; this subdivision is a NetherNova convention rather than an
+              original L-Corp tier.
+            </p>
+            <div
+              class="risk-grid"
+              aria-label="Five danger classes in increasing order"
+            >
+              <div class="risk-class zayin">
+                <span class="n">CLASS 01</span><strong>ZAYIN</strong>
+                <p>MINIMAL THREAT</p>
+              </div>
+              <div class="risk-class teth">
+                <span class="n">CLASS 02</span><strong>TETH</strong>
+                <p>LOW THREAT</p>
+              </div>
+              <div class="risk-class he">
+                <span class="n">CLASS 03</span><strong>HE</strong>
+                <p>MODERATE THREAT</p>
+              </div>
+              <div class="risk-class waw">
+                <span class="n">CLASS 04</span><strong>WAW</strong>
+                <p>HIGH THREAT</p>
+                <span class="current">DRAKO / HIGH</span>
+              </div>
+              <div class="risk-class aleph">
+                <span class="n">CLASS 05</span><strong>ALEPH</strong>
+                <p>EXTREME THREAT</p>
+                <span class="current">APORIA / MID</span
+                ><span class="current">NOCTIS / HIGH</span>
+              </div>
+            </div>
+            <p class="scale-note">
+              ASSESSMENT ORDER: ZAYIN → TETH → HE → WAW → ALEPH. WITHIN-CLASS
+              SCALE: LOW → MID → HIGH.
+            </p>
+          </section>
+
+          <section
+            class="section"
+            id="archives"
+            aria-labelledby="archives-title"
+          >
+            <div class="hazard-strip" aria-hidden="true"></div>
+            <div class="panel-heading">
+              <h2 id="archives-title">RESEARCH ARCHIVES</h2>
+              <small>LC:NN / RESEARCH DIRECTORY</small>
+            </div>
+            <section
+              class="notices-station"
+              id="special-notices"
+              aria-labelledby="notices-title"
+            >
+              <div class="notices-heading">
+                <div>
+                  <span class="notices-kicker"
+                    >ARCHIVAL STORAGE / PERSONNEL &amp; ASSOCIATES</span
+                  >
+                  <h3 id="notices-title">
+                    SPECIAL <em>NOTICES</em
+                    ><span class="notices-heading-dot">.</span>
+                  </h3>
+                  <p>
+                    Internal folders for individuals and associates of interest.
+                    Select a folder to inspect its filing status. Select it
+                    again to put it back.
+                  </p>
+                </div>
+                <div
+                  class="notices-heading-index"
+                  aria-label="Four folders filed"
+                >
+                  <strong>04</strong><span>FOLDERS<br />ON FILE</span>
+                </div>
+              </div>
+
+              <div
+                class="notices-cabinet"
+                id="notices-cabinet"
+                data-drawer="open"
+              >
+                <div class="notices-cabinet-top" aria-hidden="true">
+                  <span>LC:NN / ARCHIVE CABINET No. 04</span>
+                  <span>AUTHORIZED RECORD STORAGE</span>
+                </div>
+                <div class="notices-drawer">
+                  <div
+                    class="notices-drawer-interior"
+                    id="notices-drawer-interior"
+                  >
+                    <div class="notices-hanging-rail" aria-hidden="true"></div>
+                    <div
+                      class="notices-folders"
+                      role="group"
+                      aria-label="Special Notices folders"
+                    >
+                      <button
+                        class="notices-folder"
+                        type="button"
+                        data-notice="nyx"
+                        aria-pressed="false"
+                        aria-controls="notices-inspector"
+                      >
+                        <span class="notices-folder-tab">NYX</span>
+                        <span class="notices-folder-paper">
+                          <span class="notices-folder-code">UMB-#14</span>
+                          <strong>NYX</strong>
+                          <span class="notices-folder-description"
+                            >ARCHIVE BOOKLET</span
+                          >
+                          <span class="notices-folder-number">01</span>
+                        </span>
+                      </button>
+                      <button
+                        class="notices-folder"
+                        type="button"
+                        data-notice="ifrit"
+                        aria-pressed="false"
+                        aria-controls="notices-inspector"
+                      >
+                        <span class="notices-folder-tab">IFRIT</span>
+                        <span class="notices-folder-paper">
+                          <span class="notices-folder-code"
+                            >SPECIAL NOTICE</span
+                          >
+                          <strong>IFRIT</strong>
+                          <span class="notices-folder-description"
+                            >ENTRY PENDING</span
+                          >
+                          <span class="notices-folder-number">02</span>
+                        </span>
+                      </button>
+                      <button
+                        class="notices-folder"
+                        type="button"
+                        data-notice="bahamut"
+                        aria-pressed="false"
+                        aria-controls="notices-inspector"
+                      >
+                        <span class="notices-folder-tab">BAHAMUT</span>
+                        <span class="notices-folder-paper">
+                          <span class="notices-folder-code"
+                            >SPECIAL NOTICE</span
+                          >
+                          <strong>BAHAMUT</strong>
+                          <span class="notices-folder-description"
+                            >ENTRY PENDING</span
+                          >
+                          <span class="notices-folder-number">03</span>
+                        </span>
+                      </button>
+                      <button
+                        class="notices-folder notices-folder-pair"
+                        type="button"
+                        data-notice="twins"
+                        aria-pressed="false"
+                        aria-controls="notices-inspector"
+                      >
+                        <span class="notices-folder-tab"
+                          >SAELITH &amp; VERMEIL</span
+                        >
+                        <span class="notices-folder-paper">
+                          <span class="notices-folder-code"
+                            >JOINT FILE / TWINS</span
+                          >
+                          <strong
+                            >SAELITH <small>&amp;</small><br />VERMEIL</strong
+                          >
+                          <span class="notices-folder-description"
+                            >ENTRY PENDING</span
+                          >
+                          <span class="notices-folder-number">04</span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="notices-drawer-front">
+                    <div class="notices-plate">
+                      <small>DRAWER / 04–S</small
+                      ><strong>SPECIAL NOTICES</strong>
+                    </div>
+                    <button
+                      type="button"
+                      class="notices-drawer-handle"
+                      id="notices-drawer-toggle"
+                      aria-controls="notices-drawer-interior"
+                      aria-expanded="true"
+                    >
+                      <span
+                        class="notices-handle-bar"
+                        aria-hidden="true"
+                      ></span>
+                      <span id="notices-handle-label">CLOSE DRAWER</span>
+                    </button>
+                    <div class="notices-drawer-lock" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="notices-cabinet-foot" aria-hidden="true">
+                  <span>FILE INDEX / 04</span
+                  ><span>LC:NN / PROPERTY OF EXPERIMENTAL DIVISION</span>
+                </div>
+              </div>
+
+              <div
+                class="notices-inspector"
+                id="notices-inspector"
+                data-selection="none"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <div class="notices-inspector-id">
+                  <span>SELECTED RECORD</span
+                  ><strong id="notices-inspector-number">— / 04</strong>
+                </div>
+                <div class="notices-inspector-main">
+                  <span
+                    class="notices-inspector-kicker"
+                    id="notices-inspector-category"
+                    >FILE INDEX / STANDBY</span
+                  >
+                  <h4 id="notices-inspector-name">NO FILE SELECTED</h4>
+                  <p id="notices-inspector-description">
+                    Select a folder above to inspect its filing status.
+                  </p>
+                </div>
+                <div class="notices-inspector-action">
+                  <span
+                    id="notices-inspector-status"
+                    class="notice-file-status"
+                    data-status="idle"
+                    >AWAITING SELECTION</span
+                  >
+                  <button
+                    type="button"
+                    id="notices-clear-selection"
+                    class="notices-put-back"
+                    hidden
+                  >
+                    ↶ PUT FILE BACK
+                  </button>
+                  <a id="notices-inspector-link" hidden>OPEN FOLDER FILE ↗</a>
+                </div>
+              </div>
+              <p class="notices-footnote">
+                DOCUMENTATION STATUS / ONLY NYX CURRENTLY HAS A BOOKLET. OTHER
+                FOLDERS ARE RESERVED FOR FUTURE RECORDS.
+              </p>
+            </section>
+
+            <div class="reserved">
+              <article>
+                <strong>UNEXPLAINED PHENOMENA</strong
+                ><span>FILE CATEGORY / RESERVED</span>
+                <p>
+                  Future registry for locations, incidents, and effects not
+                  classified as individual entities.
+                </p>
+              </article>
+              <article>
+                <strong>EXPERIMENTAL PROJECTS</strong
+                ><span>FILE CATEGORY / RESERVED</span>
+                <p>
+                  Future registry for research programs and unapproved
+                  prototypes.
+                </p>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+      <footer class="footer">
+        <span>LC:NN / NETHER NOVA CORPORATION</span
+        ><span>L-CORP LEGACY INTERFACE / ARCHIVAL RECONSTRUCTION</span
+        ><a href="../index.html">LEAVE DEPARTMENT ↗</a>
+      </footer>
+    </div>
+    <script src="research-archives.js" defer></script>
+  </body>
 </html>

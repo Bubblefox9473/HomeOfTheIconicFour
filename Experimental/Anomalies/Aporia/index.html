@@ -1,142 +1,413 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050606">
-  <meta name="description" content="LC:NN Legacy Research — Anomaly Aporia, ALEPH / MID.">
-  <title>Aporia | L-Corp Legacy Research / NNC-04</title>
-  <link rel="icon" type="image/svg+xml" href="../../../assets/lc-nn-branch-seal.svg">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../script.js" defer></script>
-</head>
-<body>
-<div class="legacy-wrap" id="top">
-  <header class="legacy-head">
-    <a class="brand" href="../../../index.html" aria-label="NetherNova Corporation — Studio">
-      <img src="../../../assets/lc-nn-branch-seal.svg" width="54" height="54" alt="">
-      <span class="brand-title">NETHER NOVA<span class="brand-sub">LC:NN / L-CORP LEGACY SYSTEM</span></span>
-    </a>
-    <div class="legacy-head-right">
-      <span class="legacy-version">RESEARCH DOSSIER / AN—002<br>RESTORED FILE ACCESS</span>
-      <a class="exit-link" href="../../#registry">LEAVE ↗</a>
-    </div>
-  </header>
-  <div class="terminal-layout">
-    <aside class="sidebar" aria-label="Research navigation">
-      <div class="side-head"><i class="side-dot" aria-hidden="true"></i> LEGACY CONSOLE</div>
-      <div class="side-info">AUTHORIZED USER: NNC–04<br>RECORD SELECTED: AN—002<br>FILE ACCESS: PERMITTED</div>
-      <div class="side-label">FILE OPERATIONS</div>
-      <nav class="side-menu">
-        <a href="../../">DIVISION OVERVIEW</a>
-        <a href="../../#registry">ANOMALY LIST</a>
-        <a class="active" href="#basic-information">CURRENT DOSSIER</a>
-        <a href="#research-tabs">RESEARCH NOTES</a>
-        <a href="../../#risk-guide">DANGER LEVELS</a>
-        <a href="../../../index.html">STUDIO DIRECTORY</a>
-      </nav>
-      <div class="side-divider"></div>
-      <div class="side-reading">
-        <strong><i class="signal"></i> FILE RETRIEVED</strong>
-        CURRENT SUBJECT<br>APORIA<br><br>
-        DANGER CLASS<br><span class="risk-aleph">ALEPH / MID</span><br><br>
-        DANTE / DURANTE ACCESS
-      </div>
-    </aside>
-    <main class="terminal-main">
-      <div class="title-rail"><span>LC:NN / ANOMALY DETAILS</span><span class="recovered">SUBJECT INFORMATION RETRIEVED</span></div>
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../../">EXPERIMENTAL DIVISION</a><span>›</span><a href="../../#registry">ANOMALIES</a><span>›</span><strong>AN—002</strong>
-      </nav>
-
-      <article aria-labelledby="anomaly-name">
-        <div class="hazard-strip" aria-hidden="true"></div>
-        <div class="dossier-title" id="basic-information"><div><p>ABNORMAL ENTITY / BASIC INFORMATION</p><h1 id="anomaly-name">Aporia</h1></div><div class="risk-stamp risk-aleph">ALEPH<small>MID</small></div></div>
-
-        <div class="dossier-top">
-          <section class="dossier-portrait" aria-label="Aporia identification portrait">
-            <div class="panel-heading"><h2>SUBJECT PORTRAIT</h2><small>AN—002</small></div>
-            <div class="portrait-stage">
-              <div class="portrait-watermark" aria-hidden="true">AN—002</div>
-              <img src="../../assets/aporia.png" alt="Aporia, a dark-haired figure wearing a black peaked cap, red coat and holding a long pipe" onerror="this.hidden=true">
-            </div>
-            <div class="portrait-caption"><span>VISUAL RECORD / APORIA</span><span>LC:NN / PORTRAIT</span></div>
-          </section>
-
-          <div class="dossier-facts">
-            <section class="facts-section" aria-labelledby="data-header">
-              <div class="fact-head" id="data-header">ABNORMALITY BASIC INFORMATION</div>
-              <dl class="facts-list">
-                <div><dt>SUBJECT NAME</dt><dd>APORIA</dd></div>
-                <div><dt>FILE NUMBER</dt><dd>AN—002</dd></div>
-                <div><dt>RISK LEVEL</dt><dd><span class="risk-stamp risk-aleph">ALEPH<small>MID</small></span></dd></div>
-                <div><dt>ENTITY TYPE</dt><dd>IMPROBABLE OUTCOME</dd></div>
-                <div><dt>ORIGIN</dt><dd>MEPHISTA / HOLY ICHOR</dd></div>
-                <div><dt>SUMMONING</dt><dd>DANTE / MALKUTH RESONANCE</dd></div>
-                <div><dt>QLIPHOTH COUNTER</dt><dd>NOT DETERMINED</dd></div>
-                <div><dt>DAMAGE TYPE</dt><dd>NOT DOCUMENTED</dd></div>
-                <div><dt>OBSERVATION</dt><dd>PARTIAL / ONGOING</dd></div>
-              </dl>
-            </section>
-            <div class="warning-notice"><strong>CAUTION</strong><span>Risk designation: MID ALEPH. Do not treat an available file as proof of safe manifestation.</span></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#050606" />
+    <meta
+      name="description"
+      content="LC:NN Legacy Research — Anomaly Aporia, ALEPH / MID."
+    />
+    <title>Aporia | L-Corp Legacy Research / NNC-04</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../../../assets/lc-nn-branch-seal.svg"
+    />
+    <link rel="stylesheet" href="../../style.css" />
+    <script src="../../script.js" defer></script>
+  </head>
+  <body>
+    <div class="legacy-wrap" id="top">
+      <header class="legacy-head">
+        <a
+          class="brand"
+          href="../../../index.html"
+          aria-label="NetherNova Corporation — Studio"
+        >
+          <img
+            src="../../../assets/lc-nn-branch-seal.svg"
+            width="54"
+            height="54"
+            alt=""
+          />
+          <span class="brand-title"
+            >NETHER NOVA<span class="brand-sub"
+              >LC:NN / L-CORP LEGACY SYSTEM</span
+            ></span
+          >
+        </a>
+        <div class="legacy-head-right">
+          <span class="legacy-version"
+            >RESEARCH DOSSIER / AN—002<br />RESTORED FILE ACCESS</span
+          >
+          <a class="exit-link" href="../../#registry">LEAVE ↗</a>
+        </div>
+      </header>
+      <div class="terminal-layout">
+        <aside class="sidebar" aria-label="Research navigation">
+          <div class="side-head">
+            <i class="side-dot" aria-hidden="true"></i> LEGACY CONSOLE
           </div>
-        </div>
+          <div class="side-info">
+            AUTHORIZED USER: NNC–04<br />RECORD SELECTED: AN—002<br />FILE
+            ACCESS: PERMITTED
+          </div>
+          <div class="side-label">FILE OPERATIONS</div>
+          <nav class="side-menu">
+            <a href="../../">DIVISION OVERVIEW</a>
+            <a href="../../#registry">ANOMALY LIST</a>
+            <a class="active" href="#basic-information">CURRENT DOSSIER</a>
+            <a href="#research-tabs">RESEARCH NOTES</a>
+            <a href="../../#risk-guide">DANGER LEVELS</a>
+            <a href="../../../index.html">STUDIO DIRECTORY</a>
+          </nav>
+          <div class="side-divider"></div>
+          <div class="side-reading">
+            <strong><i class="signal"></i> FILE RETRIEVED</strong>
+            CURRENT SUBJECT<br />APORIA<br /><br />
+            DANGER CLASS<br /><span class="risk-aleph">ALEPH / MID</span
+            ><br /><br />
+            DANTE / DURANTE ACCESS
+          </div>
+        </aside>
+        <main class="terminal-main">
+          <div class="title-rail">
+            <span>LC:NN / ANOMALY DETAILS</span
+            ><span class="recovered">SUBJECT INFORMATION RETRIEVED</span>
+          </div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../../">EXPERIMENTAL DIVISION</a><span>›</span
+            ><a href="../../#registry">ANOMALIES</a><span>›</span
+            ><strong>AN—002</strong>
+          </nav>
 
-        <div class="dossier-bottom" id="research-tabs">
-          <section class="dossier-notes" aria-labelledby="notes-title">
-            <div class="panel-heading"><h2 id="notes-title">ANOMALY INFORMATION</h2><small>RESEARCH SECTIONS</small></div>
-            <div class="tab-bar" role="tablist" aria-label="Aporia research sections">
-              <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="panel-overview">BASIC RECORD</button>
-              <button type="button" role="tab" id="tab-management" data-tab="management" aria-selected="false" aria-controls="panel-management" tabindex="-1">MANAGEMENT</button>
-              <button type="button" role="tab" id="tab-capabilities" data-tab="capabilities" aria-selected="false" aria-controls="panel-capabilities" tabindex="-1">CAPABILITIES</button>
-              <button type="button" role="tab" id="tab-history" data-tab="history" aria-selected="false" aria-controls="panel-history" tabindex="-1">CASE HISTORY</button>
+          <article aria-labelledby="anomaly-name">
+            <div class="hazard-strip" aria-hidden="true"></div>
+            <div class="dossier-title" id="basic-information">
+              <div>
+                <p>ABNORMAL ENTITY / BASIC INFORMATION</p>
+                <h1 id="anomaly-name">Aporia</h1>
+              </div>
+              <div class="risk-stamp risk-aleph">ALEPH<small>MID</small></div>
             </div>
-            <div class="tab-body">
-              <div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
-                <h3>01 / INITIAL OBSERVATION</h3>
-                <p>An improbable outcome of Mephista, made possible through the consumption of Holy Ichor.</p>
-                <p>Aporia represents an outcome that ordinarily would have been improbable. The consumption of Holy Ichor is the known event responsible for making this divergent state possible.</p>
-                <p class="bullet-note">The Holy Ichor event explains Aporia’s origin. Dante’s Malkuth Resonance is a separate Durante ability that can manifest the associated Sinner Identity when the Sinner is absent; it is not what caused that outcome to exist.</p>
-              </div>
-              <div class="tab-panel" id="panel-management" role="tabpanel" aria-labelledby="tab-management" data-panel="management" hidden>
-                <h3>02 / MANAGEMENT GUIDELINES</h3>
-                <p>AN—002 displays an authoritarian, openly condescending disposition, frequently talking down to both allies and enemies. Her speech and conduct suggest an expectation of superiority rather than an obligation to cooperate.</p>
-                <ul><li>MANIFESTATION AUTHORITY — DANTE MAY MANIFEST AN—002 THROUGH MALKUTH RESONANCE, BUT CANNOT DIRECTLY CONTROL HER SKILL SELECTION OR ATTACKS.</li><li>COMBAT AUTONOMY — AN—002 SELECTS HER OWN SKILLS AND TARGETS; SHE MAY WILLINGLY ASSIST ALLIES DESPITE HER CONTEMPTUOUS MANNER.</li><li>SANITY RANGE — 0 TO 45 SP. NEGATIVE SP IS NOT POSSIBLE.</li><li>MINIMUM SANITY — AT 0 SP, AN—002 CONTINUES FIGHTING NORMALLY; NO NEGATIVE-SP STATE OCCURS.</li><li>DIRECT COMMAND COMPLIANCE — NOT APPLICABLE TO COMBAT ACTION SELECTION.</li></ul>
-                <p class="bullet-note">CAUTION: Manifestation is not command authority. Malkuth Resonance is Dante’s Durante ability, not an innate power or containment mechanism of AN—002.</p>
-              </div>
-              <div class="tab-panel" id="panel-capabilities" role="tabpanel" aria-labelledby="tab-capabilities" data-panel="capabilities" hidden>
-                <h3>03 / CAPABILITIES &amp; OBSERVATIONS</h3>
-                <p><strong>PHYSICAL RESISTANCE:</strong> AN—002 takes equally low damage from Blunt, Slash, and Pierce attacks, making her exceptionally difficult to injure through conventional physical strikes.</p>
-                <p><strong>ANATOMICAL RESTRUCTURING:</strong> AN—002 can reshape any of her limbs into dangerously sharp weaponry. She most frequently transforms her right forearm into an elongated blade.</p>
-                <p><strong>SEVERE BLEED INFLICTION:</strong> The extreme sharpness and precision of her transformed weapons produce exceptionally deep wounds and devastating blood loss. The Bleed is attributable to the physical injuries rather than a separately established supernatural bleeding effect.</p>
-                <p><strong>UNIDENTIFIED PIPE ARTIFACT:</strong> AN—002 carries a pipe in her left hand. Periodic activations restore her health and strengthen her. Its nature, mechanism, and exact activation conditions remain unknown. The pipe is confirmed not to be E.G.O.</p>
-                <p><strong>MOBILITY:</strong> AN—002 moves at ordinary speed but exhibits considerable flexibility. Her fighting style emphasizes elegant, deliberate movements rather than rapid acceleration.</p>
-                <p><strong>E.G.O RESTRICTION:</strong> AN—002 is unable to manifest E.G.O. Her anatomical transformations and pipe artifact must not be classified as E.G.O.</p>
-                <p class="bullet-note">Dante’s Malkuth Resonance is an external Durante ability used to summon absent Sinner Identities. It is not one of AN—002’s innate capabilities.</p>
-              </div>
-              <div class="tab-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" data-panel="history" hidden>
-                <h3>04 / CASE HISTORY</h3>
-                <p>Aporia is not documented as a remembered distortion. It is a divergent outcome resulting from the Holy Ichor event; additional circumstances remain unrecorded.</p>
-                <p class="bullet-note">MID ALEPH. This designation puts Aporia within the extreme-risk ALEPH class, with a Mid subdivision assigned by NetherNova’s internal scale.</p>
-              </div>
-            </div>
-          </section>
 
-          <aside class="dossier-related" aria-labelledby="related-title">
-            <div class="panel-heading"><h2 id="related-title">RELATED RECORDS</h2><small>CROSS-REFERENCE</small></div>
-            <div class="related-body">
-              <div class="micro">ARCHIVE STATUS / PARTIAL</div>
-              <p>This entity is documented separately from all other manifestations. Its relationship to Mephista is part of its recorded origin, not its registry classification.</p>
-              <div class="warning-notice" style="margin-top:16px"><strong>NOTE</strong><span>Origin linkage: DIVERGENT OUTCOME.</span></div>
-              <a class="related-link" href="../Drako/">DRAKO ↗<small>AN—001 / OPEN RELATED ANOMALY</small></a>
-              <a class="back-link" href="../../#registry">← RETURN TO ANOMALY LIST</a>
+            <div class="dossier-top">
+              <section
+                class="dossier-portrait"
+                aria-label="Aporia identification portrait"
+              >
+                <div class="panel-heading">
+                  <h2>SUBJECT PORTRAIT</h2>
+                  <small>AN—002</small>
+                </div>
+                <div class="portrait-stage">
+                  <div class="portrait-watermark" aria-hidden="true">
+                    AN—002
+                  </div>
+                  <img
+                    src="../../assets/aporia.png"
+                    alt="Aporia, a dark-haired figure wearing a black peaked cap, red coat and holding a long pipe"
+                    onerror="this.hidden = true"
+                  />
+                </div>
+                <div class="portrait-caption">
+                  <span>VISUAL RECORD / APORIA</span
+                  ><span>LC:NN / PORTRAIT</span>
+                </div>
+              </section>
+
+              <div class="dossier-facts">
+                <section class="facts-section" aria-labelledby="data-header">
+                  <div class="fact-head" id="data-header">
+                    ABNORMALITY BASIC INFORMATION
+                  </div>
+                  <dl class="facts-list">
+                    <div>
+                      <dt>SUBJECT NAME</dt>
+                      <dd>APORIA</dd>
+                    </div>
+                    <div>
+                      <dt>FILE NUMBER</dt>
+                      <dd>AN—002</dd>
+                    </div>
+                    <div>
+                      <dt>RISK LEVEL</dt>
+                      <dd>
+                        <span class="risk-stamp risk-aleph"
+                          >ALEPH<small>MID</small></span
+                        >
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>ENTITY TYPE</dt>
+                      <dd>IMPROBABLE OUTCOME</dd>
+                    </div>
+                    <div>
+                      <dt>ORIGIN</dt>
+                      <dd>MEPHISTA / HOLY ICHOR</dd>
+                    </div>
+                    <div>
+                      <dt>SUMMONING</dt>
+                      <dd>DANTE / MALKUTH RESONANCE</dd>
+                    </div>
+                    <div>
+                      <dt>QLIPHOTH COUNTER</dt>
+                      <dd>NOT DETERMINED</dd>
+                    </div>
+                    <div>
+                      <dt>DAMAGE TYPE</dt>
+                      <dd>NOT DOCUMENTED</dd>
+                    </div>
+                    <div>
+                      <dt>OBSERVATION</dt>
+                      <dd>PARTIAL / ONGOING</dd>
+                    </div>
+                  </dl>
+                </section>
+                <div class="warning-notice">
+                  <strong>CAUTION</strong
+                  ><span
+                    >Risk designation: MID ALEPH. Do not treat an available file
+                    as proof of safe manifestation.</span
+                  >
+                </div>
+              </div>
             </div>
-          </aside>
-        </div>
-      </article>
-    </main>
-  </div>
-  <footer class="footer"><span>LC:NN / NETHER NOVA CORPORATION</span><span>LEGACY RESEARCH / AN—002</span><a href="../../">EXPERIMENTAL DIVISION ↗</a></footer>
-</div>
-</body>
+
+            <div class="dossier-bottom" id="research-tabs">
+              <section class="dossier-notes" aria-labelledby="notes-title">
+                <div class="panel-heading">
+                  <h2 id="notes-title">ANOMALY INFORMATION</h2>
+                  <small>RESEARCH SECTIONS</small>
+                </div>
+                <div
+                  class="tab-bar"
+                  role="tablist"
+                  aria-label="Aporia research sections"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-overview"
+                    data-tab="overview"
+                    aria-selected="true"
+                    aria-controls="panel-overview"
+                  >
+                    BASIC RECORD
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-management"
+                    data-tab="management"
+                    aria-selected="false"
+                    aria-controls="panel-management"
+                    tabindex="-1"
+                  >
+                    MANAGEMENT
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-capabilities"
+                    data-tab="capabilities"
+                    aria-selected="false"
+                    aria-controls="panel-capabilities"
+                    tabindex="-1"
+                  >
+                    CAPABILITIES
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-history"
+                    data-tab="history"
+                    aria-selected="false"
+                    aria-controls="panel-history"
+                    tabindex="-1"
+                  >
+                    CASE HISTORY
+                  </button>
+                </div>
+                <div class="tab-body">
+                  <div
+                    class="tab-panel"
+                    id="panel-overview"
+                    role="tabpanel"
+                    aria-labelledby="tab-overview"
+                    data-panel="overview"
+                  >
+                    <h3>01 / INITIAL OBSERVATION</h3>
+                    <p>
+                      An improbable outcome of Mephista, made possible through
+                      the consumption of Holy Ichor.
+                    </p>
+                    <p>
+                      Aporia represents an outcome that ordinarily would have
+                      been improbable. The consumption of Holy Ichor is the
+                      known event responsible for making this divergent state
+                      possible.
+                    </p>
+                    <p class="bullet-note">
+                      The Holy Ichor event explains Aporia’s origin. Dante’s
+                      Malkuth Resonance is a separate Durante ability that can
+                      manifest the associated Sinner Identity when the Sinner is
+                      absent; it is not what caused that outcome to exist.
+                    </p>
+                  </div>
+                  <div
+                    class="tab-panel"
+                    id="panel-management"
+                    role="tabpanel"
+                    aria-labelledby="tab-management"
+                    data-panel="management"
+                    hidden
+                  >
+                    <h3>02 / MANAGEMENT GUIDELINES</h3>
+                    <p>
+                      AN—002 displays an authoritarian, openly condescending
+                      disposition, frequently talking down to both allies and
+                      enemies. Her speech and conduct suggest an expectation of
+                      superiority rather than an obligation to cooperate.
+                    </p>
+                    <ul>
+                      <li>
+                        MANIFESTATION AUTHORITY — DANTE MAY MANIFEST AN—002
+                        THROUGH MALKUTH RESONANCE, BUT CANNOT DIRECTLY CONTROL
+                        HER SKILL SELECTION OR ATTACKS.
+                      </li>
+                      <li>
+                        COMBAT AUTONOMY — AN—002 SELECTS HER OWN SKILLS AND
+                        TARGETS; SHE MAY WILLINGLY ASSIST ALLIES DESPITE HER
+                        CONTEMPTUOUS MANNER.
+                      </li>
+                      <li>
+                        SANITY RANGE — 0 TO 45 SP. NEGATIVE SP IS NOT POSSIBLE.
+                      </li>
+                      <li>
+                        MINIMUM SANITY — AT 0 SP, AN—002 CONTINUES FIGHTING
+                        NORMALLY; NO NEGATIVE-SP STATE OCCURS.
+                      </li>
+                      <li>
+                        DIRECT COMMAND COMPLIANCE — NOT APPLICABLE TO COMBAT
+                        ACTION SELECTION.
+                      </li>
+                    </ul>
+                    <p class="bullet-note">
+                      CAUTION: Manifestation is not command authority. Malkuth
+                      Resonance is Dante’s Durante ability, not an innate power
+                      or containment mechanism of AN—002.
+                    </p>
+                  </div>
+                  <div
+                    class="tab-panel"
+                    id="panel-capabilities"
+                    role="tabpanel"
+                    aria-labelledby="tab-capabilities"
+                    data-panel="capabilities"
+                    hidden
+                  >
+                    <h3>03 / CAPABILITIES &amp; OBSERVATIONS</h3>
+                    <p>
+                      <strong>PHYSICAL RESISTANCE:</strong> AN—002 takes equally
+                      low damage from Blunt, Slash, and Pierce attacks, making
+                      her exceptionally difficult to injure through conventional
+                      physical strikes.
+                    </p>
+                    <p>
+                      <strong>ANATOMICAL RESTRUCTURING:</strong> AN—002 can
+                      reshape any of her limbs into dangerously sharp weaponry.
+                      She most frequently transforms her right forearm into an
+                      elongated blade.
+                    </p>
+                    <p>
+                      <strong>SEVERE BLEED INFLICTION:</strong> The extreme
+                      sharpness and precision of her transformed weapons produce
+                      exceptionally deep wounds and devastating blood loss. The
+                      Bleed is attributable to the physical injuries rather than
+                      a separately established supernatural bleeding effect.
+                    </p>
+                    <p>
+                      <strong>UNIDENTIFIED PIPE ARTIFACT:</strong> AN—002
+                      carries a pipe in her left hand. Periodic activations
+                      restore her health and strengthen her. Its nature,
+                      mechanism, and exact activation conditions remain unknown.
+                      The pipe is confirmed not to be E.G.O.
+                    </p>
+                    <p>
+                      <strong>MOBILITY:</strong> AN—002 moves at ordinary speed
+                      but exhibits considerable flexibility. Her fighting style
+                      emphasizes elegant, deliberate movements rather than rapid
+                      acceleration.
+                    </p>
+                    <p>
+                      <strong>E.G.O RESTRICTION:</strong> AN—002 is unable to
+                      manifest E.G.O. Her anatomical transformations and pipe
+                      artifact must not be classified as E.G.O.
+                    </p>
+                    <p class="bullet-note">
+                      Dante’s Malkuth Resonance is an external Durante ability
+                      used to summon absent Sinner Identities. It is not one of
+                      AN—002’s innate capabilities.
+                    </p>
+                  </div>
+                  <div
+                    class="tab-panel"
+                    id="panel-history"
+                    role="tabpanel"
+                    aria-labelledby="tab-history"
+                    data-panel="history"
+                    hidden
+                  >
+                    <h3>04 / CASE HISTORY</h3>
+                    <p>
+                      Aporia is not documented as a remembered distortion. It is
+                      a divergent outcome resulting from the Holy Ichor event;
+                      additional circumstances remain unrecorded.
+                    </p>
+                    <p class="bullet-note">
+                      MID ALEPH. This designation puts Aporia within the
+                      extreme-risk ALEPH class, with a Mid subdivision assigned
+                      by NetherNova’s internal scale.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <aside class="dossier-related" aria-labelledby="related-title">
+                <div class="panel-heading">
+                  <h2 id="related-title">RELATED RECORDS</h2>
+                  <small>CROSS-REFERENCE</small>
+                </div>
+                <div class="related-body">
+                  <div class="micro">ARCHIVE STATUS / PARTIAL</div>
+                  <p>
+                    This entity is documented separately from all other
+                    manifestations. Its relationship to Mephista is part of its
+                    recorded origin, not its registry classification.
+                  </p>
+                  <div class="warning-notice" style="margin-top: 16px">
+                    <strong>NOTE</strong
+                    ><span>Origin linkage: DIVERGENT OUTCOME.</span>
+                  </div>
+                  <a class="related-link" href="../Drako/"
+                    >DRAKO ↗<small>AN—001 / OPEN RELATED ANOMALY</small></a
+                  >
+                  <a class="back-link" href="../../#registry"
+                    >← RETURN TO ANOMALY LIST</a
+                  >
+                </div>
+              </aside>
+            </div>
+          </article>
+        </main>
+      </div>
+      <footer class="footer">
+        <span>LC:NN / NETHER NOVA CORPORATION</span
+        ><span>LEGACY RESEARCH / AN—002</span
+        ><a href="../../">EXPERIMENTAL DIVISION ↗</a>
+      </footer>
+    </div>
+  </body>
 </html>

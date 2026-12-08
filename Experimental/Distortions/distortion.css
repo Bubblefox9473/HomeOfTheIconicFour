@@ -1,100 +1,504 @@
 /* DP—001 / Distortion research and respondent-only transcript layout */
-.distortion-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px clamp(18px,4vw,46px);border:1px solid #74775b;background:radial-gradient(circle at 80% 35%,#2b221e 0,transparent 45%),linear-gradient(120deg,#171913,#090b0a);margin-bottom:24px}
-.distortion-kicker{font-size:11px;letter-spacing:.17em;color:var(--hazard)}
-.distortion-heading h1{font:800 clamp(38px,5.3vw,76px)/.94 'Barlow Condensed',sans-serif;letter-spacing:.045em;margin:18px 0;color:var(--goldbright)}
-.distortion-heading h1 em{font-style:normal;color:#c68a64}
-.distortion-heading p{font-size:10px;color:var(--muted);letter-spacing:.13em}
-.distortion-stamp{border:2px solid #bd845d;color:#e1a778;transform:rotate(5deg);font:800 21px/1.1 'Barlow Condensed',sans-serif;text-align:center;letter-spacing:.12em;padding:17px;flex-shrink:0}
-.distortion-stamp small{display:block;font:10px 'IBM Plex Mono',monospace;margin-top:10px}
-.distortion-overview,.distortion-interviews{margin:24px 0 32px}
-.distortion-copy{border:1px solid #5b5d49;border-top:0;padding:22px clamp(17px,3vw,36px);background:#10120f}
-.distortion-copy p{max-width:76ch;color:#c9c8ad;line-height:1.85;margin:0 0 16px}
-.distortion-copy strong{color:var(--goldbright)}
-.distortion-copy .distortion-caution{border-left:3px solid var(--hazard);padding:12px 16px;margin:24px 0 0;background:#231c14;color:#e1b58c;font-size:11px}
-.interview-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #666950;margin:22px 0;background:#151711}
-.interview-index>div{padding:16px;border-right:1px solid #4b4e3e;min-width:0}
-.interview-index>div:last-child{border-right:0}
-.interview-index span,.interview-index strong{display:block}
-.interview-index span{font-size:10px;color:var(--muted);margin-bottom:8px}
-.interview-index strong{font-size:11px;color:var(--goldbright);overflow-wrap:anywhere}
-.transcript-stack{display:grid;gap:18px}
-.transcript-record{--speaker-color:#b2a18a;border:1px solid #656951;background:linear-gradient(110deg,#171913,#0b0d0b);position:relative}
-.transcript-record:nth-child(2){--speaker-color:#8aaeb1}
-.transcript-record:nth-child(3){--speaker-color:#b1a0bc}
-.transcript-meta,.transcript-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;font-size:10px;letter-spacing:.07em;color:#b4b397;background:#202218}
-.transcript-meta span:first-child{color:var(--hazard)}
-.transcript-identity{display:flex;align-items:center;gap:10px;margin:20px 22px 8px;color:var(--speaker-color);font-size:11px;letter-spacing:.1em}
-.speaker-mark{display:inline-block;width:9px;height:9px;background:var(--speaker-color);transform:rotate(45deg)}
-.transcript-empty{margin:0 22px 20px;min-height:118px;border-left:2px solid var(--speaker-color);display:flex;align-items:center;gap:14px;padding:18px 24px;background:rgba(255,255,255,.018);color:var(--speaker-color)}
-.transcript-empty p{letter-spacing:.15em;opacity:.7}
-.transcript-glyph{font-size:26px;opacity:.65}
-.transcript-footer{border-top:1px solid #444838;background:#11130f;color:#7f826d}
-@media(max-width:700px){.distortion-heading{align-items:flex-start;flex-direction:column}.distortion-stamp{align-self:flex-end;font-size:17px}.interview-index{grid-template-columns:1fr}.interview-index>div{border-right:0;border-bottom:1px solid #4b4e3e}.interview-index>div:last-child{border-bottom:0}.transcript-meta{font-size:9px}.transcript-empty{margin:0 12px 14px;padding:14px;min-height:90px}}
+.distortion-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 30px clamp(18px, 4vw, 46px);
+  border: 1px solid #74775b;
+  background: radial-gradient(circle at 80% 35%, #2b221e 0, transparent 45%), linear-gradient(120deg, #171913, #090b0a);
+  margin-bottom: 24px
+}
+
+.distortion-kicker {
+  font-size: 11px;
+  letter-spacing: .17em;
+  color: var(--hazard)
+}
+
+.distortion-heading h1 {
+  font: 800 clamp(38px, 5.3vw, 76px)/.94 'Barlow Condensed', sans-serif;
+  letter-spacing: .045em;
+  margin: 18px 0;
+  color: var(--goldbright)
+}
+
+.distortion-heading h1 em {
+  font-style: normal;
+  color: #c68a64
+}
+
+.distortion-heading p {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .13em
+}
+
+.distortion-stamp {
+  border: 2px solid #bd845d;
+  color: #e1a778;
+  transform: rotate(5deg);
+  font: 800 21px/1.1 'Barlow Condensed', sans-serif;
+  text-align: center;
+  letter-spacing: .12em;
+  padding: 17px;
+  flex-shrink: 0
+}
+
+.distortion-stamp small {
+  display: block;
+  font: 10px 'IBM Plex Mono', monospace;
+  margin-top: 10px
+}
+
+.distortion-overview,
+.distortion-interviews {
+  margin: 24px 0 32px
+}
+
+.distortion-copy {
+  border: 1px solid #5b5d49;
+  border-top: 0;
+  padding: 22px clamp(17px, 3vw, 36px);
+  background: #10120f
+}
+
+.distortion-copy p {
+  max-width: 76ch;
+  color: #c9c8ad;
+  line-height: 1.85;
+  margin: 0 0 16px
+}
+
+.distortion-copy strong {
+  color: var(--goldbright)
+}
+
+.distortion-copy .distortion-caution {
+  border-left: 3px solid var(--hazard);
+  padding: 12px 16px;
+  margin: 24px 0 0;
+  background: #231c14;
+  color: #e1b58c;
+  font-size: 11px
+}
+
+.interview-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #666950;
+  margin: 22px 0;
+  background: #151711
+}
+
+.interview-index>div {
+  padding: 16px;
+  border-right: 1px solid #4b4e3e;
+  min-width: 0
+}
+
+.interview-index>div:last-child {
+  border-right: 0
+}
+
+.interview-index span,
+.interview-index strong {
+  display: block
+}
+
+.interview-index span {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 8px
+}
+
+.interview-index strong {
+  font-size: 11px;
+  color: var(--goldbright);
+  overflow-wrap: anywhere
+}
+
+.transcript-stack {
+  display: grid;
+  gap: 18px
+}
+
+.transcript-record {
+  --speaker-color: #b2a18a;
+  border: 1px solid #656951;
+  background: linear-gradient(110deg, #171913, #0b0d0b);
+  position: relative
+}
+
+.transcript-record:nth-child(2) {
+  --speaker-color: #8aaeb1
+}
+
+.transcript-record:nth-child(3) {
+  --speaker-color: #b1a0bc
+}
+
+.transcript-meta,
+.transcript-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  font-size: 10px;
+  letter-spacing: .07em;
+  color: #b4b397;
+  background: #202218
+}
+
+.transcript-meta span:first-child {
+  color: var(--hazard)
+}
+
+.transcript-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 22px 8px;
+  color: var(--speaker-color);
+  font-size: 11px;
+  letter-spacing: .1em
+}
+
+.speaker-mark {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--speaker-color);
+  transform: rotate(45deg)
+}
+
+.transcript-empty {
+  margin: 0 22px 20px;
+  min-height: 118px;
+  border-left: 2px solid var(--speaker-color);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  background: rgba(255, 255, 255, .018);
+  color: var(--speaker-color)
+}
+
+.transcript-empty p {
+  letter-spacing: .15em;
+  opacity: .7
+}
+
+.transcript-glyph {
+  font-size: 26px;
+  opacity: .65
+}
+
+.transcript-footer {
+  border-top: 1px solid #444838;
+  background: #11130f;
+  color: #7f826d
+}
+
+@media(max-width:700px) {
+  .distortion-heading {
+    align-items: flex-start;
+    flex-direction: column
+  }
+
+  .distortion-stamp {
+    align-self: flex-end;
+    font-size: 17px
+  }
+
+  .interview-index {
+    grid-template-columns: 1fr
+  }
+
+  .interview-index>div {
+    border-right: 0;
+    border-bottom: 1px solid #4b4e3e
+  }
+
+  .interview-index>div:last-child {
+    border-bottom: 0
+  }
+
+  .transcript-meta {
+    font-size: 9px
+  }
+
+  .transcript-empty {
+    margin: 0 12px 14px;
+    padding: 14px;
+    min-height: 90px
+  }
+}
 
 /* Expandable, two-sided transcript / 001 */
-.transcript-expanded{--speaker-color:#e82d39}
-.transcript-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;cursor:pointer;color:var(--goldbright);font-size:12px;font-weight:700;letter-spacing:.1em;list-style:none}
-.transcript-toggle::-webkit-details-marker{display:none}
-.transcript-toggle small{display:block;margin-top:6px;color:#9d9d86;font-size:9px;font-weight:400;letter-spacing:.08em}
-.transcript-action{white-space:nowrap;font-size:10px;color:var(--goldbright)}
-.transcript-action:before{content:"+";margin-right:9px;font-size:16px}
-.transcript-expanded[open] .transcript-action:before{content:"−"}
-.transcript-expanded[open] .transcript-action{font-size:0}
-.transcript-expanded[open] .transcript-action:after{content:"CLOSE RECORD";font-size:10px}
-.transcript-toggle:focus-visible{outline:2px solid var(--goldbright);outline-offset:-3px}
-.interview-legend{display:flex;justify-content:space-between;gap:12px;padding:13px 22px;border-top:1px solid #444838;border-bottom:1px solid #444838;background:#10120f;font-size:10px;letter-spacing:.08em}
-.legend-interviewer{color:#f5c7d4}.legend-respondent{color:#e82d39;text-align:right}
-.interview-dialogue{padding:22px clamp(12px,3vw,30px);display:flex;flex-direction:column;gap:16px}
-.interview-line{width:fit-content;max-width:min(79%,65ch);padding:12px 15px;border:1px solid;border-radius:3px;overflow-wrap:anywhere}
-.interview-line p{margin:6px 0 0;line-height:1.75;font-size:13px;letter-spacing:normal}
-.line-speaker{font-size:10px;letter-spacing:.12em;font-weight:700}
-.interview-line.interviewer{align-self:flex-start;border-color:#76545f;border-left:3px solid #f5c7d4;background:#241a20;color:#f5c7d4}
-.interview-line.respondent{align-self:flex-end;border-color:#6e3036;border-right:3px solid #e82d39;background:#211417;color:#ff626c;text-align:left}
-.interview-line.respondent .line-speaker{color:#e82d39}
-@media(max-width:700px){.interview-line{max-width:90%;padding:11px 12px}.interview-line p{font-size:12px}.interview-legend{padding:12px}.transcript-toggle{padding:14px 12px}}
+.transcript-expanded {
+  --speaker-color: #e82d39
+}
+
+.transcript-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  cursor: pointer;
+  color: var(--goldbright);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  list-style: none
+}
+
+.transcript-toggle::-webkit-details-marker {
+  display: none
+}
+
+.transcript-toggle small {
+  display: block;
+  margin-top: 6px;
+  color: #9d9d86;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .08em
+}
+
+.transcript-action {
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--goldbright)
+}
+
+.transcript-action:before {
+  content: "+";
+  margin-right: 9px;
+  font-size: 16px
+}
+
+.transcript-expanded[open] .transcript-action:before {
+  content: "−"
+}
+
+.transcript-expanded[open] .transcript-action {
+  font-size: 0
+}
+
+.transcript-expanded[open] .transcript-action:after {
+  content: "CLOSE RECORD";
+  font-size: 10px
+}
+
+.transcript-toggle:focus-visible {
+  outline: 2px solid var(--goldbright);
+  outline-offset: -3px
+}
+
+.interview-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 22px;
+  border-top: 1px solid #444838;
+  border-bottom: 1px solid #444838;
+  background: #10120f;
+  font-size: 10px;
+  letter-spacing: .08em
+}
+
+.legend-interviewer {
+  color: #f5c7d4
+}
+
+.legend-respondent {
+  color: #e82d39;
+  text-align: right
+}
+
+.interview-dialogue {
+  padding: 22px clamp(12px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px
+}
+
+.interview-line {
+  width: fit-content;
+  max-width: min(79%, 65ch);
+  padding: 12px 15px;
+  border: 1px solid;
+  border-radius: 3px;
+  overflow-wrap: anywhere
+}
+
+.interview-line p {
+  margin: 6px 0 0;
+  line-height: 1.75;
+  font-size: 13px;
+  letter-spacing: normal
+}
+
+.line-speaker {
+  font-size: 10px;
+  letter-spacing: .12em;
+  font-weight: 700
+}
+
+.interview-line.interviewer {
+  align-self: flex-start;
+  border-color: #76545f;
+  border-left: 3px solid #f5c7d4;
+  background: #241a20;
+  color: #f5c7d4
+}
+
+.interview-line.respondent {
+  align-self: flex-end;
+  border-color: #6e3036;
+  border-right: 3px solid #e82d39;
+  background: #211417;
+  color: #ff626c;
+  text-align: left
+}
+
+.interview-line.respondent .line-speaker {
+  color: #e82d39
+}
+
+@media(max-width:700px) {
+  .interview-line {
+    max-width: 90%;
+    padding: 11px 12px
+  }
+
+  .interview-line p {
+    font-size: 12px
+  }
+
+  .interview-legend {
+    padding: 12px
+  }
+
+  .transcript-toggle {
+    padding: 14px 12px
+  }
+}
 
 /* Interview 002: Julian / Noctis */
-.transcript-002 .legend-interviewer{color:#007fff}
-.transcript-002 .legend-respondent{color:#6cb4ee}
-.transcript-002 .interview-line.interviewer{border-color:#07518b;border-left-color:#007fff;background:#0c1b2c;color:#72baff}
-.transcript-002 .interview-line.respondent{border-color:#326386;border-right-color:#6cb4ee;background:#142431;color:#a2d6ff}
-.transcript-002 .interview-line.interviewer .line-speaker{color:#007fff}
-.transcript-002 .interview-line.respondent .line-speaker{color:#6cb4ee}
+.transcript-002 .legend-interviewer {
+  color: #007fff
+}
+
+.transcript-002 .legend-respondent {
+  color: #6cb4ee
+}
+
+.transcript-002 .interview-line.interviewer {
+  border-color: #07518b;
+  border-left-color: #007fff;
+  background: #0c1b2c;
+  color: #72baff
+}
+
+.transcript-002 .interview-line.respondent {
+  border-color: #326386;
+  border-right-color: #6cb4ee;
+  background: #142431;
+  color: #a2d6ff
+}
+
+.transcript-002 .interview-line.interviewer .line-speaker {
+  color: #007fff
+}
+
+.transcript-002 .interview-line.respondent .line-speaker {
+  color: #6cb4ee
+}
 
 /* Transcript 003 / Orange LC:NN interviewer + Purple respondent #19 */
 .transcript-003 .legend-interviewer,
-.transcript-003 .interview-line.interviewer .line-speaker{color:#f59e42}
+.transcript-003 .interview-line.interviewer .line-speaker {
+  color: #f59e42
+}
+
 .transcript-003 .legend-respondent,
-.transcript-003 .interview-line.respondent .line-speaker{color:#b68aff}
-.transcript-003 .interview-line.interviewer{border-color:#82532e;border-left:3px solid #f59e42;background:#291c13;color:#ffd0a0}
-.transcript-003 .interview-line.respondent{border-color:#654184;border-right:3px solid #b68aff;background:#21182c;color:#dfbfff}
+.transcript-003 .interview-line.respondent .line-speaker {
+  color: #b68aff
+}
+
+.transcript-003 .interview-line.interviewer {
+  border-color: #82532e;
+  border-left: 3px solid #f59e42;
+  background: #291c13;
+  color: #ffd0a0
+}
+
+.transcript-003 .interview-line.respondent {
+  border-color: #654184;
+  border-right: 3px solid #b68aff;
+  background: #21182c;
+  color: #dfbfff
+}
 
 /* Unified archive controls: gold for action text, focus and expanded records. */
-.transcript-record:focus-within{border-color:var(--goldbright);box-shadow:0 0 0 1px rgba(200,164,93,.35)}
-.transcript-expanded[open]{border-color:var(--goldbright)}
-.transcript-record:hover{border-color:#8a8d6f}
-.transcript-expanded[open]:hover,.transcript-record:focus-within:hover{border-color:var(--goldbright)}
+.transcript-record:focus-within {
+  border-color: var(--goldbright);
+  box-shadow: 0 0 0 1px rgba(200, 164, 93, .35)
+}
+
+.transcript-expanded[open] {
+  border-color: var(--goldbright)
+}
+
+.transcript-record:hover {
+  border-color: #8a8d6f
+}
+
+.transcript-expanded[open]:hover,
+.transcript-record:focus-within:hover {
+  border-color: var(--goldbright)
+}
 
 
 /* Transcript 004 — LCD Team Leader: Moses / respondent #17.
    Moses: yellow #fee265 accents, deep green #0b1310 interior.
    #17: black edges, white interior. Scope all styling to record 004. */
-.transcript-004{--speaker-color:#fee265}
-.transcript-004 .legend-interviewer{color:#fee265}
-.transcript-004 .legend-respondent{color:#f5f5f5}
-.transcript-004 .interview-line.interviewer{
-  background:#0b1310;
-  border:1px solid #fee265;
-  border-left:3px solid #fee265;
-  color:#f4f1e4;
-  box-shadow:inset 0 0 0 1px #fee26520;
+.transcript-004 {
+  --speaker-color: #fee265
 }
-.transcript-004 .interview-line.interviewer .line-speaker{color:#fee265}
-.transcript-004 .interview-line.respondent{
-  background:#ffffff;
-  border:1px solid #000000;
-  border-right:3px solid #000000;
-  color:#171717;
-  box-shadow:0 0 0 1px #555555;
+
+.transcript-004 .legend-interviewer {
+  color: #fee265
 }
-.transcript-004 .interview-line.respondent .line-speaker{color:#000000}
+
+.transcript-004 .legend-respondent {
+  color: #f5f5f5
+}
+
+.transcript-004 .interview-line.interviewer {
+  background: #0b1310;
+  border: 1px solid #fee265;
+  border-left: 3px solid #fee265;
+  color: #f4f1e4;
+  box-shadow: inset 0 0 0 1px #fee26520;
+}
+
+.transcript-004 .interview-line.interviewer .line-speaker {
+  color: #fee265
+}
+
+.transcript-004 .interview-line.respondent {
+  background: #ffffff;
+  border: 1px solid #000000;
+  border-right: 3px solid #000000;
+  color: #171717;
+  box-shadow: 0 0 0 1px #555555;
+}
+
+.transcript-004 .interview-line.respondent .line-speaker {
+  color: #000000
+}

@@ -14,6 +14,52 @@
   const scheduled = new Set();
   let generation = 0;
   let state = "arriving";
+  let spread = 0;
+  let turning = false;
+  const previous = document.getElementById("previous-spread");
+  const next = document.getElementById("next-spread");
+  const spreadControls = document.getElementById("spread-controls");
+  const spreadNumber = document.getElementById("spread-number");
+  const leaf = document.getElementById("turn-leaf");
+  const templates = Array.from({length:8},(_,i)=>document.getElementById("nyx-page-"+(i+1)));
+  function fill(target, n) {
+    target.replaceChildren(templates[n-1].content.cloneNode(true));
+    if (pages.includes(target)) {
+      target.querySelector("h2").id = target.id+"-title";
+      target.setAttribute("aria-labelledby",target.id+"-title");
+    } else {
+      target.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+      target.querySelectorAll("[tabindex]").forEach(el=>el.removeAttribute("tabindex"));
+    }
+  }
+  function showSpread(n) {
+    spread=n;
+    fill(pages[0],n*2+1); fill(pages[1],n*2+2);
+    spreadNumber.textContent=String(n*2+1).padStart(2,"0")+"–"+String(n*2+2).padStart(2,"0")+" / 08";
+  }
+  function resetSpread(){
+    turning=false; leaf.hidden=true; leaf.className="turn-leaf";
+    leaf.querySelectorAll(".turn-face").forEach(face=>face.replaceChildren());
+    showSpread(0);
+  }
+  function turn(direction){
+    if(state!=="open"||turning||spread+direction<0||spread+direction>3)return;
+    const dest=spread+direction;
+    if(lessMotion.matches){showSpread(dest);syncControls();announce("FILE OPEN / PAGES "+spreadNumber.textContent);return;}
+    turning=true; syncControls();
+    const front=leaf.querySelector(".turn-front"),back=leaf.querySelector(".turn-back");
+    fill(front,direction>0?spread*2+2:dest*2+2);
+    fill(back,direction>0?dest*2+1:spread*2+1);
+    leaf.className="turn-leaf "+(direction>0?"forward":"reverse");
+    leaf.hidden=false;
+    if(direction>0)fill(pages[1],dest*2+2);else fill(pages[0],dest*2+1);
+    void leaf.offsetWidth;
+    leaf.classList.add("turning");
+    schedule(()=>{showSpread(dest);turning=false;leaf.hidden=true;leaf.className="turn-leaf";front.replaceChildren();back.replaceChildren();syncControls();announce("FILE OPEN / PAGES "+spreadNumber.textContent);},740);
+  }
+  previous.addEventListener("click",()=>turn(-1));
+  next.addEventListener("click",()=>turn(1));
+  spreadControls.addEventListener("keydown",event=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();turn(event.key==="ArrowLeft"?-1:1);}});
 
   function clamp(number, min, max) {
     return Math.min(max, Math.max(min, number));
@@ -40,7 +86,11 @@
     open.disabled = !closed;
     open.hidden = state === "open";
     close.hidden = state !== "open";
-    replay.disabled = state === "opening" || state === "closing";
+    replay.disabled = state === "opening" || state === "closing" || turning;
+    close.disabled = turning;
+    spreadControls.hidden = state !== "open";
+    previous.disabled = turning || spread === 0;
+    next.disabled = turning || spread === 3;
   }
   function focusClosedBook() {
     if (viewport.scrollWidth <= viewport.clientWidth) return;
@@ -53,6 +103,7 @@
   function landImmediately() {
     cancelSequence();
     state = "closed";
+    resetSpread();
     book.className = "book instant is-landed";
     setPagesAvailable(false);
     focusClosedBook();
@@ -63,6 +114,7 @@
   function retrieveFolder() {
     const token = cancelSequence();
     state = "arriving";
+    resetSpread();
     book.className = "book instant";
     setPagesAvailable(false);
     announce("RETRIEVING ARCHIVE FOLDER / UMB-#14");
@@ -99,7 +151,7 @@
     schedule(() => {
       state = "open";
       setPagesAvailable(true);
-      announce("FILE OPEN / UMB-#14 / BOTH PAGES AVAILABLE");
+      announce("FILE OPEN / UMB-#14 / PAGES 01–02 OF 08");
       syncControls();
       if (viewport.scrollWidth > viewport.clientWidth) {
         viewport.scrollTo({ left: 0, behavior: lessMotion.matches ? "auto" : "smooth" });
@@ -108,11 +160,12 @@
   }
 
   function closeFolder() {
-    if (state !== "open") return;
+    if (state !== "open" || turning) return;
     const token = cancelSequence();
     state = "closing";
     setPagesAvailable(false);
     announce("CLOSING FOLDER / RETURNING TO COVER");
+    resetSpread();
     book.classList.remove("is-open");
     book.classList.add("is-closing");
     syncControls();
@@ -138,7 +191,7 @@
     else if (lessMotion.matches && state === "opening") {
       cancelSequence();
       state = "open"; setPagesAvailable(true); syncControls();
-      announce("FILE OPEN / UMB-#14 / BOTH PAGES AVAILABLE");
+      announce("FILE OPEN / UMB-#14 / PAGES 01–02 OF 08");
     } else if (lessMotion.matches && state === "closing") {
       landImmediately();
     }

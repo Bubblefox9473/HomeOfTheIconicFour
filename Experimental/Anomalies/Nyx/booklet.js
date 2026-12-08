@@ -38,28 +38,98 @@
     spreadNumber.textContent=String(n*2+1).padStart(2,"0")+"–"+String(n*2+2).padStart(2,"0")+" / 08";
   }
   function resetSpread(){
-    turning=false; leaf.hidden=true; leaf.className="turn-leaf";
+    turning=false; gesture=null; leaf.hidden=true; leaf.className="turn-leaf"; leaf.style.transform=""; book.classList.remove("corner-dragging");
     leaf.querySelectorAll(".turn-face").forEach(face=>face.replaceChildren());
     showSpread(0);
   }
-  function turn(direction){
-    if(state!=="open"||turning||spread+direction<0||spread+direction>3)return;
+  let gesture = null;
+  let suppressClickUntil = 0;
+  function canTurn(direction){
+    return state === "open" && !turning && !gesture && spread+direction>=0 && spread+direction<=3;
+  }
+  function prepareLeaf(direction){
     const dest=spread+direction;
-    if(lessMotion.matches){showSpread(dest);syncControls();announce("FILE OPEN / PAGES "+spreadNumber.textContent);return;}
-    turning=true; syncControls();
     const front=leaf.querySelector(".turn-front"),back=leaf.querySelector(".turn-back");
     fill(front,direction>0?spread*2+2:dest*2+2);
     fill(back,direction>0?dest*2+1:spread*2+1);
     leaf.className="turn-leaf "+(direction>0?"forward":"reverse");
+    leaf.style.transform="";
     leaf.hidden=false;
     if(direction>0)fill(pages[1],dest*2+2);else fill(pages[0],dest*2+1);
+  }
+  function finishTurn(dest){
+    showSpread(dest);
+    turning=false;
+    leaf.hidden=true;leaf.className="turn-leaf";leaf.style.transform="";
+    leaf.querySelectorAll(".turn-face").forEach(face=>face.replaceChildren());
+    book.classList.remove("corner-dragging");
+    syncControls();announce("FILE OPEN / PAGES "+spreadNumber.textContent);
+  }
+  function turn(direction){
+    if(!canTurn(direction))return;
+    const dest=spread+direction;
+    if(lessMotion.matches){finishTurn(dest);return;}
+    turning=true;syncControls();prepareLeaf(direction);
     void leaf.offsetWidth;
     leaf.classList.add("turning");
-    schedule(()=>{showSpread(dest);turning=false;leaf.hidden=true;leaf.className="turn-leaf";front.replaceChildren();back.replaceChildren();syncControls();announce("FILE OPEN / PAGES "+spreadNumber.textContent);},740);
+    schedule(()=>finishTurn(dest),740);
   }
-  previous.addEventListener("click",()=>turn(-1));
-  next.addEventListener("click",()=>turn(1));
-  spreadControls.addEventListener("keydown",event=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();turn(event.key==="ArrowLeft"?-1:1);}});
+  function startGesture(event,direction){
+    if(!event.isPrimary || event.button!==0 || !canTurn(direction))return;
+    event.preventDefault();
+    const button=event.currentTarget;
+    button.focus({preventScroll:true});
+    gesture={id:event.pointerId,button,direction,x:event.clientX,y:event.clientY,progress:0,started:false};
+    button.setPointerCapture(event.pointerId);
+  }
+  function moveGesture(event){
+    const g=gesture;
+    if(!g||event.pointerId!==g.id)return;
+    const dx=(g.x-event.clientX)*g.direction;
+    if(!g.started && Math.abs(event.clientY-g.y)>Math.abs(dx) && Math.abs(event.clientY-g.y)>12)return;
+    if(!g.started && dx<8)return;
+    event.preventDefault();
+    if(!g.started){
+      g.started=true;
+      book.classList.add("corner-dragging");
+      if(!lessMotion.matches){prepareLeaf(g.direction);leaf.classList.add("dragging");}
+    }
+    const distance=Math.max(100,book.getBoundingClientRect().width*.48);
+    g.progress=clamp(dx/distance,0,1);
+    if(!lessMotion.matches)leaf.style.transform="rotateY("+(g.direction>0?-180*g.progress:-180+180*g.progress)+"deg)";
+  }
+  function endGesture(event,cancelled=false){
+    const g=gesture;
+    if(!g||event.pointerId!==g.id)return;
+    gesture=null;
+    suppressClickUntil=performance.now()+450;
+    if(g.button.hasPointerCapture(g.id))g.button.releasePointerCapture(g.id);
+    const tap=!g.started&&Math.hypot(event.clientX-g.x,event.clientY-g.y)<12;
+    const commit=!cancelled&&(tap||g.progress>=.22);
+    if(!g.started){if(commit)turn(g.direction);return;}
+    const dest=commit?spread+g.direction:spread;
+    if(lessMotion.matches){finishTurn(dest);return;}
+    turning=true;syncControls();
+    leaf.classList.remove("dragging");
+    void leaf.offsetWidth;
+    leaf.style.transform="rotateY("+(g.direction>0?(commit?-180:0):(commit?0:-180))+"deg)";
+    schedule(()=>finishTurn(dest),740);
+  }
+  for(const [button,direction] of [[previous,-1],[next,1]]){
+    button.addEventListener("pointerdown",event=>startGesture(event,direction));
+    button.addEventListener("pointermove",moveGesture);
+    button.addEventListener("pointerup",event=>endGesture(event));
+    button.addEventListener("pointercancel",event=>endGesture(event,true));
+    button.addEventListener("lostpointercapture",event=>endGesture(event,true));
+    button.addEventListener("click",event=>{if(event.detail===0||performance.now()>suppressClickUntil)turn(direction);});
+  }
+  book.addEventListener("dragstart",event=>event.preventDefault());
+  book.addEventListener("selectstart",event=>event.preventDefault());
+  viewport.addEventListener("keydown",event=>{
+    if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
+    if(event.target===viewport && viewport.scrollWidth>viewport.clientWidth)return;
+    event.preventDefault();turn(event.key==="ArrowLeft"?-1:1);
+  });
 
   function clamp(number, min, max) {
     return Math.min(max, Math.max(min, number));
@@ -89,6 +159,8 @@
     replay.disabled = state === "opening" || state === "closing" || turning;
     close.disabled = turning;
     spreadControls.hidden = state !== "open";
+    previous.hidden = state !== "open" || spread === 0;
+    next.hidden = state !== "open" || spread === 3;
     previous.disabled = turning || spread === 0;
     next.disabled = turning || spread === 3;
   }
@@ -112,6 +184,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => book.classList.remove("instant")));
   }
   function retrieveFolder() {
+    if(gesture || turning)return;
     const token = cancelSequence();
     state = "arriving";
     resetSpread();
@@ -160,7 +233,7 @@
   }
 
   function closeFolder() {
-    if (state !== "open" || turning) return;
+    if (state !== "open" || turning || gesture) return;
     const token = cancelSequence();
     state = "closing";
     setPagesAvailable(false);

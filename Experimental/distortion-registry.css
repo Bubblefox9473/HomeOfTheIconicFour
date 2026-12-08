@@ -1,0 +1,21 @@
+/* Permanent entity groups; the existing search and tier filter cover both. */
+.entity-group{display:grid;gap:7px;min-width:0}
+.entity-group+.entity-group{margin-top:12px}
+.entity-group-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid #6f7455;background:#181b13}
+.entity-group-heading h3{margin:0;font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:.13em;color:#e5dfac}
+.entity-group-heading span{font-size:10px;letter-spacing:.08em;color:#b1ad8e}
+.distortion-group{scroll-margin-top:16px}
+.distortion-group .entity-group-heading{background:#1b1726;border-color:#71628e;border-left:4px solid #a798d4}
+.distortion-group .entity-group-heading h3{color:#d5c9f4}
+.distortion-group .entity-group-heading span{color:#b4a9cc}
+.distortion-record{background:linear-gradient(115deg,#1b1726,#0b0a10);border-color:#615476}
+.distortion-record:hover{background:#292039;border-color:#c3b4e8}
+.distortion-record .record-detail small{color:#b5a4d6}
+.distortion-record .record-detail h3{color:#e5dafa}
+.distortion-record .record-detail p{color:#c1b6d5}
+.distortion-thumb{background:#08070d;border-color:#74638e}
+.orbit-mark{width:45%;aspect-ratio:1;border:2px solid #b9a9ef;border-radius:50%;box-shadow:0 0 15px #8c78cc55;position:relative;background:#050508}
+.orbit-mark:after{content:'';position:absolute;inset:38% -43%;border:1px solid #b9a9ef;border-radius:50%;transform:rotate(-25deg)}
+.group-no-results{display:none;margin:0;padding:13px;border:1px dashed #504b60;color:#b4a9cc;font-size:10px}
+.entity-group:not(:has(.entity-record:not([hidden]))) .group-no-results{display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

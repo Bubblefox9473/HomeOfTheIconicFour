@@ -1,0 +1,60 @@
+/* Noctis-specific visual identity. Other dossiers need not use this stylesheet. */
+.noctis-page{--violet:#c3b2ef;--muted-violet:#a49ab9;--case-line:#49405d;--case-bg:#100e18;background:#08070d;color:#e3dcf1}
+.noctis-page:after{background:radial-gradient(ellipse at 50% 20%,transparent 35%,#0005 100%)}
+.noctis-main{max-width:1220px;margin:0 auto;padding:0 12px 32px}
+.noctis-main .breadcrumb{color:var(--muted-violet)}
+.noctis-main .breadcrumb a{border-color:var(--case-line)}
+.noctis-main .breadcrumb strong{color:var(--violet)}
+.case-rail{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--case-line);padding:11px 16px;background:#151120;color:var(--muted-violet);font-size:10px;letter-spacing:.12em}
+.case-rail span:first-child{color:var(--violet)}
+.noctis-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--case-line);border-top:0;min-height:510px;background:radial-gradient(ellipse at 12% 0%,#241c36 0%,#100e18 43%,#090810 90%);overflow:hidden}
+.hero-copy{padding:clamp(22px,4vw,56px);align-self:center;min-width:0}
+.case-kicker{color:var(--violet);font-size:11px;letter-spacing:.18em;margin:0 0 16px}
+.noctis-hero h1{font:800 clamp(64px,9vw,136px)/.8 'Barlow Condensed',sans-serif;letter-spacing:.035em;margin:0;color:#eae2ff;text-shadow:3px 4px #55436b}
+.noctis-hero h1 span{display:block;font:500 clamp(25px,4vw,46px)/1.1 'Barlow Condensed',sans-serif;letter-spacing:.055em;color:#bca9e4;text-shadow:none;margin:20px 0 0}
+.noctis-risk{display:flex;gap:20px;align-items:center;margin:32px 0 26px}
+.noctis-risk .risk-stamp{font-size:30px;min-width:125px;transform:rotate(-3deg);padding:6px 13px;color:#ed676e}
+.noctis-risk>div:last-child span,.noctis-risk>div:last-child strong{display:block}
+.noctis-risk>div:last-child span{color:var(--muted-violet);font-size:10px;letter-spacing:.08em}
+.noctis-risk>div:last-child strong{color:#ed676e;font-size:13px;margin-top:3px}
+.hero-facts{margin:0;border-top:1px solid var(--case-line)}
+.hero-facts>div{display:grid;grid-template-columns:45% 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #342b45}
+.hero-facts dt{color:var(--muted-violet);font-size:10px;letter-spacing:.06em}
+.hero-facts dd{margin:0;color:#e3dcf1;font-size:12px}
+.draft-note{margin:18px 0 0;font-size:11px;color:var(--muted-violet)}
+.noctis-portrait{display:flex;flex-direction:column;min-width:0;margin:0;border-left:1px solid var(--case-line);background:#050509}
+.portrait-label,.noctis-portrait figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:11px 15px;font-size:10px;letter-spacing:.07em;color:var(--muted-violet);background:#100d18}
+.portrait-label{border-bottom:1px solid var(--case-line)}
+.noctis-portrait figcaption{border-top:1px solid var(--case-line)}
+.portrait-pending{position:relative;display:grid;place-items:center;flex:1;min-height:400px;overflow:hidden;background:radial-gradient(ellipse at center,#1c142c,#050509 64%)}
+.portrait-pending>span{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#b4a5ce;font-size:10px;letter-spacing:.15em}
+.celestial-mark{position:relative;width:min(42%,190px);aspect-ratio:1;border:3px solid #c7b9f4;border-radius:50%;background:#050508;box-shadow:0 0 24px #a28ee05c,0 0 80px #6b4d9d35}
+.celestial-mark:before,.celestial-mark:after{content:'';position:absolute;inset:38% -45%;border:2px solid #a28bd9;border-radius:50%;transform:rotate(-24deg)}
+.celestial-mark:after{inset:31% -60%;border:1px solid #6e5a9a}
+.celestial-mark i,.celestial-mark b{position:absolute;inset:-27%;border:1px dashed #56466f;border-radius:50%;transform:rotate(-24deg)}
+.celestial-mark b{inset:-43%;border-style:solid;border-color:#30273e}
+.noctis-portrait img{display:block;width:100%;height:100%;object-fit:contain;min-height:0;flex:1;background:#000}
+.case-navigation{display:flex;flex-wrap:wrap;gap:1px;margin:12px 0;background:var(--case-line);border:1px solid var(--case-line)}
+.case-navigation a{flex:1 1 190px;padding:12px 15px;background:#171320;color:var(--violet);text-decoration:none;font-size:10px;letter-spacing:.08em}
+.case-navigation a:hover,.case-references a:hover{background:#2b223b;color:#f0e9ff}
+.case-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+.case-story,.case-assessment{display:grid;gap:12px;min-width:0}
+.case-panel{border:1px solid var(--case-line);background:var(--case-bg);scroll-margin-top:16px;min-width:0}
+.case-panel>header{display:flex;align-items:center;gap:13px;padding:11px 17px;border-bottom:1px solid var(--case-line);background:linear-gradient(100deg,#251d35,#15111e)}
+.case-panel>header span{color:var(--violet);font-size:12px}
+.case-panel h2{margin:0;font:700 clamp(24px,3vw,32px) 'Barlow Condensed',sans-serif;color:#e5daf8;letter-spacing:.055em}
+.case-content{padding:22px;min-height:125px}
+.field-label{color:var(--violet);font-size:10px;letter-spacing:.1em;margin:0 0 9px}
+.pending-text{color:var(--muted-violet);font-size:12px;margin:0;line-height:1.8}
+.field-divider{height:1px;background:var(--case-line);margin:19px 0}
+.assessment-class{border:1px solid #81434f;border-left:4px solid #ed676e;background:#26141e;padding:14px;margin-bottom:20px}
+.assessment-class span,.assessment-class strong{display:block}
+.assessment-class span{color:#e1a2a7;font-size:10px;letter-spacing:.08em}
+.assessment-class strong{color:#ed676e;font:800 30px 'Barlow Condensed',sans-serif;letter-spacing:.1em;margin-top:3px}
+.case-references .case-content{padding:10px}
+.case-references a{display:block;padding:13px;color:#e2d7f6;text-decoration:none;border-bottom:1px solid var(--case-line)}
+.case-references a:last-child{border-bottom:0}
+.case-references a span{display:block;color:var(--muted-violet);font-size:10px;margin-top:4px}
+.noctis-main .back-link{color:var(--violet);border-color:var(--violet)}
+@media(max-width:850px){.noctis-hero{grid-template-columns:1fr 1fr}.hero-copy{padding:24px}.noctis-hero h1{font-size:clamp(55px,9vw,90px)}.case-body{grid-template-columns:1fr}}
+@media(max-width:620px){.noctis-main{padding:0 0 24px}.noctis-hero{grid-template-columns:1fr}.hero-copy{padding:28px 20px}.noctis-hero h1{font-size:clamp(64px,15vw,100px)}.noctis-portrait{border-left:0;border-top:1px solid var(--case-line)}.portrait-pending{min-height:340px}.case-content{padding:18px}.noctis-risk{gap:14px}.noctis-risk .risk-stamp{min-width:100px;font-size:24px}}

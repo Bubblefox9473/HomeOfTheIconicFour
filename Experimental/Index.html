@@ -23,6 +23,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="../assets/lc-nn-branch-seal.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="distortion-registry.css">
   <link rel="stylesheet" href="login.css">
   <link rel="stylesheet" href="special-notices.css">
   <script src="script.js" defer></script>
@@ -77,6 +78,7 @@
       <nav class="side-menu">
         <a class="active" href="#overview">OVERVIEW</a>
         <a href="#registry">ANOMALIES</a>
+        <a href="#distortion-registry">DISTORTIONS</a>
         <a href="#risk-guide">DANGER LEVELS</a>
         <a href="#archives">RESEARCH ARCHIVES</a><a href="#special-notices">SPECIAL NOTICES</a><a href="Distortions/">DISTORTION RESEARCH</a>
         <a href="../Archive/">PERSONNEL ARCHIVE</a>
@@ -104,17 +106,17 @@
           </div>
         </div>
         <div class="utility-row" aria-label="Registry summary">
-          <div class="utility-cell"><span>DOCUMENTED ENTITIES</span><strong>02 / ACTIVE RECORDS</strong></div>
-          <div class="utility-cell"><span>RESEARCH CATEGORY</span><strong>ANOMALIES</strong></div>
-          <div class="utility-cell"><span>HIGHEST FILED RISK</span><strong class="danger">ALEPH / MID</strong></div>
+          <div class="utility-cell"><span>DOCUMENTED ENTITIES</span><strong>03 / ACTIVE RECORDS</strong></div>
+          <div class="utility-cell"><span>RESEARCH CATEGORY</span><strong>ANOMALIES / DISTORTIONS</strong></div>
+          <div class="utility-cell"><span>HIGHEST FILED RISK</span><strong class="danger">ALEPH / HIGH</strong></div>
         </div>
       </section>
 
       <section class="section" id="registry" aria-labelledby="registry-title">
         <div class="hazard-strip" aria-hidden="true"></div>
-        <div class="panel-heading"><h2 id="registry-title">ANOMALY MANAGEMENT / ENTITY LIST</h2><small>REGISTERED / 002</small></div>
-        <p class="section-intro">Select a record to open its dedicated research dossier. Each Anomaly is catalogued separately, even when its origin is connected to another identity. Malkuth Resonance is Dante’s Durante ability for summoning Sinner Identities when their Sinners are absent, not the cause of an Anomaly’s existence.</p>
-        <div class="registry-filter" role="search" aria-label="Find anomaly records">
+        <div class="panel-heading"><h2 id="registry-title">ANOMALY MANAGEMENT / ENTITY LIST</h2><small>REGISTERED / 003</small></div>
+        <p class="section-intro">Select a record to open its dedicated research dossier. Anomalies and Distortions are filed separately. Each Anomaly is catalogued separately, even when its origin is connected to another identity. Malkuth Resonance is Dante’s Durante ability for summoning Sinner Identities when their Sinners are absent, not the cause of an Anomaly’s existence.</p>
+        <div class="registry-filter" role="search" aria-label="Find entity records">
           <div class="search-group"><label for="anomaly-search">SEARCH REGISTER</label><input id="anomaly-search" type="search" placeholder="FILE CODE / NAME / RESEARCH TERM" autocomplete="off"></div>
           <div class="filter-buttons" role="group" aria-label="Risk classification">
             <button type="button" data-filter="all" aria-pressed="true">ALL</button>
@@ -124,9 +126,11 @@
             <button type="button" data-filter="waw" aria-pressed="false">WAW</button>
             <button type="button" data-filter="aleph" aria-pressed="false">ALEPH</button>
           </div>
-          <output class="results-count" id="result-count" aria-live="polite">02 / 02 FILES</output>
+          <output class="results-count" id="result-count" aria-live="polite">03 / 03 FILES</output>
         </div>
         <div class="registry-list" id="anomaly-list">
+          <section class="entity-group" aria-labelledby="anomaly-group-title">
+          <div class="entity-group-heading"><h3 id="anomaly-group-title">ANOMALIES</h3><span>002 / RECORDS</span></div>
           <a class="entity-record" href="Anomalies/Drako/" data-tier="waw" data-search="drako an-001 distortion past mephista resonance malkuth waw high">
             <div class="record-id">AN—001<br>RECORD 01</div>
             <div class="record-thumb">
@@ -145,6 +149,18 @@
             <div class="record-detail"><small>HOLY ICHOR / DIVERGENT OUTCOME</small><h3>APORIA</h3><p>An improbable outcome made possible by Holy Ichor.</p></div>
             <div class="record-grade"><div class="risk-stamp risk-aleph">ALEPH<small>MID</small></div><span class="record-go">INSPECT FILE ↗</span></div>
           </a>
+          <p class="group-no-results">NO MATCHING ANOMALY RECORDS</p>
+          </section>
+          <section class="entity-group distortion-group" id="distortion-registry" aria-labelledby="distortion-group-title">
+            <div class="entity-group-heading"><h3 id="distortion-group-title">DISTORTIONS</h3><span>001 / RECORD</span></div>
+            <a class="entity-record distortion-record" href="Distortions/Noctis/" data-tier="aleph" data-search="noctis the will shattered distortion aleph high">
+              <div class="record-id">DISTORTION<br>RECORD 01</div>
+              <div class="record-thumb distortion-thumb"><span class="orbit-mark" aria-hidden="true"></span><span class="sr-only">Portrait pending</span></div>
+              <div class="record-detail"><small>DISTORTION / CASE DOSSIER</small><h3>NOCTIS</h3><p>The Will Shattered</p></div>
+              <div class="record-grade"><div class="risk-stamp risk-aleph">ALEPH<small>HIGH</small></div><span class="record-go">INSPECT FILE ↗</span></div>
+            </a>
+            <p class="group-no-results">NO MATCHING DISTORTION RECORDS</p>
+          </section>
         </div>
         <p class="empty-result" id="empty-state" hidden>NO MATCHING FILES / CHANGE SEARCH OR CLASSIFICATION</p>
         <p class="micro" style="margin:13px 0 0">END OF AVAILABLE RECORDS / FURTHER SUBJECTS NOT YET REGISTERED</p>
@@ -159,7 +175,7 @@
           <div class="risk-class teth"><span class="n">CLASS 02</span><strong>TETH</strong><p>LOW THREAT</p></div>
           <div class="risk-class he"><span class="n">CLASS 03</span><strong>HE</strong><p>MODERATE THREAT</p></div>
           <div class="risk-class waw"><span class="n">CLASS 04</span><strong>WAW</strong><p>HIGH THREAT</p><span class="current">DRAKO / HIGH</span></div>
-          <div class="risk-class aleph"><span class="n">CLASS 05</span><strong>ALEPH</strong><p>EXTREME THREAT</p><span class="current">APORIA / MID</span></div>
+          <div class="risk-class aleph"><span class="n">CLASS 05</span><strong>ALEPH</strong><p>EXTREME THREAT</p><span class="current">APORIA / MID</span><span class="current">NOCTIS / HIGH</span></div>
         </div>
         <p class="scale-note">ASSESSMENT ORDER: ZAYIN → TETH → HE → WAW → ALEPH. WITHIN-CLASS SCALE: LOW → MID → HIGH.</p>
       </section>

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap');
 :root{color-scheme:dark;--bg:#181512;--paper:#e7ded0;--muted:#b3a79b;--accent:#c59a85;--line:#51443a;--panel:#211c18}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.6 Arial,Helvetica,sans-serif}a{color:inherit}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a:hover{color:var(--accent)}
 .page-shell{max-width:1220px;margin:auto;padding:0 clamp(20px,5vw,64px)}
@@ -10,3 +11,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;display:flex;justify
 @media(max-width:850px){.masthead{align-items:flex-start;flex-direction:column;gap:12px}.studio-layout{grid-template-columns:1fr 1fr;gap:24px}.intro{align-items:start}.studio-location{flex:none}}
 @media(max-width:650px){.intro,.masthead{flex-direction:column;align-items:flex-start}.intro{gap:20px;padding:28px 0}.studio-layout,.production-office{grid-template-columns:1fr}.production-folio{justify-self:start}.brand strong{font-size:19px}nav{gap:8px 16px}.folio-paper{padding:16px}.folio-meta{flex-wrap:wrap}.folio-fields>div{grid-template-columns:82px 1fr}.headquarters figure{max-width:500px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Limbus-inspired typography: Bebas Neue is the freely hosted condensed alternative to Bebas Kai. */
+body{font-family:Roboto,Arial,sans-serif}.brand strong,h1,h2,h3,nav a,.folio-heading h3{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-weight:400;letter-spacing:.025em}.brand strong{font-size:30px}.brand small{font-family:Roboto,sans-serif}h1{font-size:clamp(38px,5vw,56px)}h2{font-size:29px}h3{font-size:25px}nav a{font-size:19px;line-height:1.2}.folio-heading h3{font-size:32px}.folio-heading br{display:initial}.studio-location strong{font-weight:500}@media(max-width:650px){.brand strong{font-size:27px}}

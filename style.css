@@ -51,3 +51,21 @@ nav a{padding:7px 10px;border:1px solid transparent}nav a[aria-current]{backgrou
 .production-office{border-top:3px ridge #806044}.production-folio{border:2px solid #92714e;box-shadow:0 5px 12px #0008}
 @media(max-width:760px){.studio-layout{padding:8px;gap:10px}.masthead{padding-inline:6px}.department{padding:12px 9px}}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
+
+/* NetherNova finish: subdued copper, charcoal and warm archival paper. */
+:root{--bg:#181512;--paper:#e7ded0;--muted:#b3a79b;--accent:#bd8c77;--line:#59473e;--panel:#211c18}
+body::before{background:radial-gradient(ellipse at 48% 35%,#342823 0%,#211a17 48%,#100d0c 90%);background-color:#181512}
+body::after{opacity:.42}
+.masthead{border-color:#695248;background:linear-gradient(180deg,#29201c88,#15110f66)}
+.brand img{filter:none}
+nav a[aria-current]{background:#30231f;border-color:#795b4e;box-shadow:inset 0 0 7px #0006}
+.intro h1{text-shadow:0 2px 2px #000}
+.studio-layout{background:linear-gradient(145deg,#59443a,#2c211d 28%,#40302a 70%,#211916);border-color:#76594c;box-shadow:0 0 0 2px #201713,0 5px 14px #0007,inset 0 0 0 1px #342720}
+.directory,.headquarters{background:#14110f;border-color:#211915;box-shadow:inset 0 0 10px #0008,0 0 0 1px #76594c88}
+.directory h2,.headquarters h2{background:linear-gradient(#3a2b25,#241c18);border-top-color:#795b4e;border-bottom-color:#14100e;color:var(--paper)}
+.department,.department:last-child{border-color:#59473e;background:linear-gradient(105deg,#2b221e,#1b1715 75%);box-shadow:inset 0 1px #bd8c771c,inset 0 -2px 5px #0005}
+.department:hover{background:linear-gradient(105deg,#3b2b24,#29201b);border-color:var(--accent)}
+.number{color:var(--accent);border-right-color:#59473e;text-shadow:none}.department p{color:var(--muted)}
+.headquarters figure{background:radial-gradient(ellipse at center,#30251f,#181310 85%);box-shadow:inset 0 0 12px #0008}
+.headquarters figure::before,.headquarters figure::after{background:linear-gradient(135deg,#9c7867,#514038);border-color:#34251f}
+.city-map{filter:none}.production-office{border-color:#59473e}.production-folio{border-color:#705446;box-shadow:0 4px 9px #0006}

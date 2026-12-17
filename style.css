@@ -14,3 +14,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;display:flex;justify
 
 /* Limbus-inspired typography: Bebas Neue is the freely hosted condensed alternative to Bebas Kai. */
 body{font-family:Roboto,Arial,sans-serif}.brand strong,h1,h2,h3,nav a,.folio-heading h3{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-weight:400;letter-spacing:.025em}.brand strong{font-size:30px}.brand small{font-family:Roboto,sans-serif}h1{font-size:clamp(38px,5vw,56px)}h2{font-size:29px}h3{font-size:25px}nav a{font-size:19px;line-height:1.2}.folio-heading h3{font-size:32px}.folio-heading br{display:initial}.studio-location strong{font-weight:500}@media(max-width:650px){.brand strong{font-size:27px}}
+
+/* Analogue projection: wall illumination and fine moving film grain. */
+body{position:relative;isolation:isolate;min-height:100vh;background:#181512}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1}
+body::before{inset:0;background:radial-gradient(ellipse at 48% 38%,rgba(198,164,119,.13) 0%,rgba(154,119,82,.07) 42%,transparent 76%),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.42) 100%);background-color:#181512}
+body::after{inset:-12%;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.32'/%3E%3C/svg%3E");background-size:180px 180px;animation:projector-grain 1.4s steps(1,end) infinite}
+@keyframes projector-grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,2%)}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
